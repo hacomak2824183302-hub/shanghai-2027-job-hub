@@ -1,1 +1,126 @@
-{}
+{
+  "ran_at": "2026-12-19 05:58:22",
+  "sites_checked": 14,
+  "status_counts": {
+    "empty": 11,
+    "blocked": 1,
+    "error": 1,
+    "js_required": 1
+  },
+  "matched_this_run": 0,
+  "new_this_run": 0,
+  "sites": [
+    {
+      "company": "耐克 Nike",
+      "url": "https://jobs.nike.com",
+      "status": "empty",
+      "candidates_found": 61,
+      "matched_count": 0,
+      "message": "扫描 61 条链接/结构化岗位"
+    },
+    {
+      "company": "阿迪达斯 adidas",
+      "url": "https://careers.adidas-group.com",
+      "status": "empty",
+      "candidates_found": 50,
+      "matched_count": 0,
+      "message": "扫描 50 条链接/结构化岗位"
+    },
+    {
+      "company": "戴森 Dyson",
+      "url": "https://careers.dyson.com",
+      "status": "empty",
+      "candidates_found": 92,
+      "matched_count": 0,
+      "message": "扫描 92 条链接/结构化岗位"
+    },
+    {
+      "company": "乐高集团 LEGO",
+      "url": "https://www.lego.com/careers",
+      "status": "empty",
+      "candidates_found": 155,
+      "matched_count": 0,
+      "message": "扫描 155 条链接/结构化岗位"
+    },
+    {
+      "company": "Microsoft 微软 (上海市场/设计传播)",
+      "url": "https://careers.microsoft.com",
+      "status": "empty",
+      "candidates_found": 0,
+      "matched_count": 0,
+      "message": "扫描 0 条链接/结构化岗位（接口回退：HTTPSConnectionPool(host='gcsservices.careers.microsoft.com', port=443): Max retries exceeded with url: /search/api/v1/search?lc=China&q=Marketing+Shanghai&l=en_us&pg=1&pgSz=20&o=Relevance&flt=true (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'gcsservices.careers.microsoft.com'. (_ssl.c:1018)\")))）"
+    },
+    {
+      "company": "硕腾 Zoetis（宠物健康/动保全球龙头）",
+      "url": "https://careers.zoetis.com",
+      "status": "empty",
+      "candidates_found": 67,
+      "matched_count": 0,
+      "message": "扫描 67 条链接/结构化岗位"
+    },
+    {
+      "company": "玛氏宠物营养 Mars Petcare（皇家/伟嘉/美士）",
+      "url": "https://careers.mars.com",
+      "status": "empty",
+      "candidates_found": 31,
+      "matched_count": 0,
+      "message": "扫描 31 条链接/结构化岗位"
+    },
+    {
+      "company": "雀巢普瑞纳 Nestlé Purina（冠能/珍致/喜跃）",
+      "url": "https://nestle.com.cn/jobs",
+      "status": "blocked",
+      "candidates_found": 0,
+      "matched_count": 0,
+      "message": "疑似反爬/访问受限 (HTTP 403)，请手动打开官网查看"
+    },
+    {
+      "company": "礼蓝动保 Elanco（拜耳动保整合/爱沃克）",
+      "url": "https://careers.elanco.com",
+      "status": "error",
+      "candidates_found": 0,
+      "matched_count": 0,
+      "message": "请求失败: HTTPSConnectionPool(host='careers.elanco.com', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='careers.elanco.com', port=443): Failed to resolve 'careers.elanco.com' ([Errno -2] Name or service not known)\"))"
+    },
+    {
+      "company": "拜尔斯道夫 Beiersdorf（妮维雅/优色林/莱珀妮）",
+      "url": "https://beiersdorf.com/career",
+      "status": "empty",
+      "candidates_found": 142,
+      "matched_count": 0,
+      "message": "扫描 142 条链接/结构化岗位"
+    },
+    {
+      "company": "娇韵诗 Clarins（法系高端护肤）",
+      "url": "https://groupeclarins.com/en/careers",
+      "status": "empty",
+      "candidates_found": 51,
+      "matched_count": 0,
+      "message": "扫描 51 条链接/结构化岗位"
+    },
+    {
+      "company": "普伊格 Puig（祖玛珑/Byredo/Penhaligon's/夏洛特蒂尔伯里）",
+      "url": "https://puig.com/en/talent",
+      "status": "js_required",
+      "candidates_found": 0,
+      "matched_count": 0,
+      "message": "页面主要靠 JS 动态渲染，静态 HTTP 无法看到岗位列表；可尝试加 --use-playwright"
+    },
+    {
+      "company": "奇华顿 Givaudan / 芬美意 dsm-firmenich（香精巨头）",
+      "url": "https://www.givaudan.com/careers",
+      "status": "empty",
+      "candidates_found": 190,
+      "matched_count": 0,
+      "message": "扫描 190 条链接/结构化岗位"
+    },
+    {
+      "company": "奇华顿 Givaudan / 芬美意 dsm-firmenich（香精巨头）",
+      "url": "https://www.dsm-firmenich.com/careers",
+      "status": "empty",
+      "candidates_found": 222,
+      "matched_count": 0,
+      "message": "扫描 222 条链接/结构化岗位"
+    }
+  ]
+}
