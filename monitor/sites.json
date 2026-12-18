@@ -1,0 +1,592 @@
+[
+  {
+    "company": "耐克 Nike",
+    "source": "已筛选",
+    "category": "时尚运动",
+    "url": "https://jobs.nike.com",
+    "strategy": "auto",
+    "priority": true,
+    "enabled": true,
+    "notes": "Nike 官网为动态前端/反爬较严，建议开启 --use-playwright 或补充具体地区列表页"
+  },
+  {
+    "company": "阿迪达斯 adidas",
+    "source": "已筛选",
+    "category": "时尚运动",
+    "url": "https://careers.adidas-group.com",
+    "strategy": "auto",
+    "priority": true,
+    "enabled": true,
+    "notes": "adidas 招聘页含动态筛选，建议配合 --use-playwright"
+  },
+  {
+    "company": "露露乐蒙 lululemon",
+    "source": "已筛选",
+    "category": "时尚运动",
+    "url": "https://careers.lululemon.com",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "亚玛芬 Amer Sports (始祖鸟 / 萨洛蒙)",
+    "source": "已筛选",
+    "category": "时尚运动",
+    "url": "https://www.amersports.com/careers",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "戴森 Dyson",
+    "source": "已筛选",
+    "category": "快消生活",
+    "url": "https://careers.dyson.com",
+    "strategy": "auto",
+    "priority": true,
+    "enabled": true,
+    "notes": "Dyson 官网多为前端渲染，必要时开启 --use-playwright"
+  },
+  {
+    "company": "乐高集团 LEGO",
+    "source": "已筛选",
+    "category": "快消生活",
+    "url": "https://www.lego.com/careers",
+    "strategy": "auto",
+    "priority": true,
+    "enabled": true,
+    "notes": "LEGO 招聘页多为前端渲染/ATS"
+  },
+  {
+    "company": "勃林格殷格翰 BI (动保宠物健康)",
+    "source": "已筛选",
+    "category": "宠物食品",
+    "url": "https://www.boehringer-ingelheim.cn/careers",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "昂跑 On Running",
+    "source": "已筛选",
+    "category": "时尚运动",
+    "url": "https://www.on.com/en-us/careers",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "苹果 Apple (上海零售/市场)",
+    "source": "已筛选",
+    "category": "科技生活",
+    "url": "https://www.apple.com/careers/cn",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "默沙东动保 MSD Animal Health",
+    "source": "已筛选",
+    "category": "宠物食品",
+    "url": "https://jobs.msd.com",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "盟可睐 Moncler",
+    "source": "已筛选",
+    "category": "时尚奢品",
+    "url": "https://www.monclergroup.com/en/careers",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "保乐力加 Pernod Ricard",
+    "source": "已筛选",
+    "category": "快消生活",
+    "url": "https://www.pernod-ricard.com/en/careers",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "帝亚吉欧 Diageo",
+    "source": "已筛选",
+    "category": "快消生活",
+    "url": "https://www.diageo.com/en/careers",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "轩尼诗 / 酩悦 Moët Hennessy",
+    "source": "已筛选",
+    "category": "快消生活",
+    "url": "https://www.lvmh.com/talents",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "利洁时 Reckitt",
+    "source": "已筛选",
+    "category": "快消生活",
+    "url": "https://careers.reckitt.com",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "Kimberly-Clark 金佰利 (高洁丝 / 舒洁)",
+    "source": "已筛选",
+    "category": "快消生活",
+    "url": "https://www.careersatkc.com",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "Haleon 赫力昂 (舒适达 / 善存)",
+    "source": "已筛选",
+    "category": "快消生活",
+    "url": "https://www.haleon.com/careers",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "Philips 飞利浦 (个护 / 健康生活)",
+    "source": "已筛选",
+    "category": "快消生活",
+    "url": "https://www.careers.philips.com",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "BSH 博西家电 (博世 / 西门子家电)",
+    "source": "已筛选",
+    "category": "快消生活",
+    "url": "https://www.bsh-group.com/cn/careers",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "Heineken 喜力",
+    "source": "已筛选",
+    "category": "快消生活",
+    "url": "https://careers.theheinekencompany.com",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "Carlsberg 嘉士伯 (1664 / 乌苏)",
+    "source": "已筛选",
+    "category": "快消生活",
+    "url": "https://www.carlsberggroup.com/careers",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "Airbnb 爱彼迎 / Booking 缤客",
+    "source": "已筛选",
+    "category": "科技生活",
+    "url": "https://careers.airbnb.com",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "Walt Disney 华特迪士尼 (上海)",
+    "source": "已筛选",
+    "category": "科技生活",
+    "url": "https://jobs.disneycareers.com",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "Microsoft 微软 (上海市场/设计传播)",
+    "source": "已筛选",
+    "category": "科技生活",
+    "url": "https://careers.microsoft.com",
+    "strategy": "microsoft_api",
+    "priority": true,
+    "enabled": true,
+    "notes": "Microsoft 支持 Eightfold/PCSX 搜索接口，本脚本内置公开搜索接口尝试 + HTML/Playwright 回退"
+  },
+  {
+    "company": "Google 谷歌 (上海客户营销支持)",
+    "source": "已筛选",
+    "category": "科技生活",
+    "url": "https://careers.google.com",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "Adobe 奥多比 (上海)",
+    "source": "已筛选",
+    "category": "科技生活",
+    "url": "https://careers.adobe.com",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "Tesla 特斯拉 (上海市场/传播)",
+    "source": "已筛选",
+    "category": "科技生活",
+    "url": "https://www.tesla.cn/careers",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "Porsche 保时捷 (上海中国总部)",
+    "source": "已筛选",
+    "category": "科技生活",
+    "url": "https://jobs.porsche.com",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "BMW 宝马 (上海)",
+    "source": "已筛选",
+    "category": "科技生活",
+    "url": "https://www.bmwgroup.jobs",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "Mercedes-Benz 梅赛德斯-奔驰",
+    "source": "已筛选",
+    "category": "科技生活",
+    "url": "https://group.mercedes-benz.com/careers",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "Audi 奥迪 (上海)",
+    "source": "已筛选",
+    "category": "科技生活",
+    "url": "https://www.audi.com/en/careers",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "Volvo 沃尔沃 (上海亚太总部)",
+    "source": "已筛选",
+    "category": "科技生活",
+    "url": "https://www.volvocars.com/careers",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "Jaguar Land Rover 捷豹路虎",
+    "source": "已筛选",
+    "category": "科技生活",
+    "url": "https://www.jaguarlandrovercareers.com",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "Amazon 亚马逊 (上海品牌/广告)",
+    "source": "已筛选",
+    "category": "科技生活",
+    "url": "https://www.amazon.jobs",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "eBay 易贝 (上海研发/业务)",
+    "source": "已筛选",
+    "category": "科技生活",
+    "url": "https://jobs.ebayinc.com",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "PayPal 贝宝 (上海)",
+    "source": "已筛选",
+    "category": "科技生活",
+    "url": "https://careers.pypl.com",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "硕腾 Zoetis（宠物健康/动保全球龙头）",
+    "source": "公司补充",
+    "category": "宠物健康",
+    "url": "https://careers.zoetis.com",
+    "strategy": "auto",
+    "priority": true,
+    "enabled": true,
+    "notes": "硕腾官网多为 Workday/动态页面"
+  },
+  {
+    "company": "玛氏宠物营养 Mars Petcare（皇家/伟嘉/美士）",
+    "source": "公司补充",
+    "category": "宠物食品",
+    "url": "https://careers.mars.com",
+    "strategy": "auto",
+    "priority": true,
+    "enabled": true,
+    "notes": "Mars 宠物常使用 Phenom/Workday，建议必要时开启 --use-playwright"
+  },
+  {
+    "company": "雀巢普瑞纳 Nestlé Purina（冠能/珍致/喜跃）",
+    "source": "公司补充",
+    "category": "宠物食品",
+    "url": "https://nestle.com.cn/jobs",
+    "strategy": "auto",
+    "priority": true,
+    "enabled": true,
+    "notes": "雀巢中国校招/社招页面，亦可关注 Moka 校招入口"
+  },
+  {
+    "company": "礼蓝动保 Elanco（拜耳动保整合/爱沃克）",
+    "source": "公司补充",
+    "category": "宠物健康",
+    "url": "https://careers.elanco.com",
+    "strategy": "auto",
+    "priority": true,
+    "enabled": true,
+    "notes": "礼蓝官网多为 Workday/动态页面"
+  },
+  {
+    "company": "诗华动保 Ceva（法国动保/费利威猫咪安抚）",
+    "source": "公司补充",
+    "category": "宠物健康",
+    "url": "https://ceva.com/Careers",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "维克 Virbac（法国专业宠物健康/牙科护肤）",
+    "source": "公司补充",
+    "category": "宠物健康",
+    "url": "https://virbac.com",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "希尔思 Hill's（高露洁棕榄旗下处方粮）",
+    "source": "公司补充",
+    "category": "宠物食品",
+    "url": "https://jobs.colgate.com",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "爱德氏 IDEXX（宠物诊断科技全球龙头）",
+    "source": "公司补充",
+    "category": "宠物健康",
+    "url": "https://careers.idexx.com",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "法米娜 Farmina / 爱肯拿 Champion（高端宠粮）",
+    "source": "公司补充",
+    "category": "宠物食品",
+    "url": "https://www.farmina.com",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "法米娜 Farmina / 爱肯拿 Champion（高端宠粮）",
+    "source": "公司补充",
+    "category": "宠物食品",
+    "url": "https://www.championpetfoods.com/careers",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "皮尔法伯 Pierre Fabre（雅漾/馥绿德雅）",
+    "source": "公司补充",
+    "category": "美妆护肤",
+    "url": "https://pierre-fabre.com/en/careers",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "拜尔斯道夫 Beiersdorf（妮维雅/优色林/莱珀妮）",
+    "source": "公司补充",
+    "category": "美妆护肤",
+    "url": "https://beiersdorf.com/career",
+    "strategy": "auto",
+    "priority": true,
+    "enabled": true,
+    "notes": "Beiersdorf 招聘页可能为动态列表"
+  },
+  {
+    "company": "娇韵诗 Clarins（法系高端护肤）",
+    "source": "公司补充",
+    "category": "美妆护肤",
+    "url": "https://groupeclarins.com/en/careers",
+    "strategy": "auto",
+    "priority": true,
+    "enabled": true,
+    "notes": "Clarins 招聘页可能为动态列表"
+  },
+  {
+    "company": "欧舒丹 L'Occitane（法系个护/艾丽美）",
+    "source": "公司补充",
+    "category": "美妆个护",
+    "url": "https://group.loccitane.com/careers",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "普伊格 Puig（祖玛珑/Byredo/Penhaligon's/夏洛特蒂尔伯里）",
+    "source": "公司补充",
+    "category": "美妆香氛",
+    "url": "https://puig.com/en/talent",
+    "strategy": "auto",
+    "priority": true,
+    "enabled": true,
+    "notes": "Puig 招聘页多为动态渲染"
+  },
+  {
+    "company": "科蒂 Coty（古驰美妆/巴宝莉美妆/Philosophy）",
+    "source": "公司补充",
+    "category": "美妆香氛",
+    "url": "https://careers.coty.com",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "高丝 Kose（雪肌精/黛珂）",
+    "source": "公司补充",
+    "category": "美妆护肤",
+    "url": "https://kose.com.cn",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "资生堂 Shiseido（CPB/NARS/IPSA/怡丽丝尔）",
+    "source": "公司补充",
+    "category": "美妆护肤",
+    "url": "https://corp.shiseido.com/en/careers",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "花王 Kao（珂润/芙丽芳丝/碧柔）",
+    "source": "公司补充",
+    "category": "美妆个护",
+    "url": "https://kao.com/cn/careers",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "宝丽 Pola Orbis（POLA/奥蜜思）",
+    "source": "公司补充",
+    "category": "美妆护肤",
+    "url": "https://pola.com.cn",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  },
+  {
+    "company": "奇华顿 Givaudan / 芬美意 dsm-firmenich（香精巨头）",
+    "source": "公司补充",
+    "category": "美妆香氛供应链",
+    "url": "https://www.givaudan.com/careers",
+    "strategy": "auto",
+    "priority": true,
+    "enabled": true,
+    "notes": "Givaudan 奇华顿使用 SuccessFactors/动态系统"
+  },
+  {
+    "company": "奇华顿 Givaudan / 芬美意 dsm-firmenich（香精巨头）",
+    "source": "公司补充",
+    "category": "美妆香氛供应链",
+    "url": "https://www.dsm-firmenich.com/careers",
+    "strategy": "auto",
+    "priority": true,
+    "enabled": true,
+    "notes": "dsm-firmenich 芬美意使用动态招聘系统"
+  },
+  {
+    "company": "汉高 Henkel（施华蔻/沙宣个护/消费品）",
+    "source": "公司补充",
+    "category": "美妆个护",
+    "url": "https://henkel.com/careers",
+    "strategy": "auto",
+    "priority": false,
+    "enabled": false,
+    "notes": ""
+  }
+]

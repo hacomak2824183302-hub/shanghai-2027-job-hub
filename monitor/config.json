@@ -1,0 +1,49 @@
+{
+  "keywords": {
+    "location": [
+      "Shanghai",
+      "上海"
+    ],
+    "role": [
+      "Marketing",
+      "Social Media",
+      "PR",
+      "Brand",
+      "Communications",
+      "市场",
+      "传播",
+      "社媒",
+      "品牌",
+      "公关",
+      "Specialist",
+      "Executive",
+      "专员"
+    ],
+    "campus": [
+      "2027",
+      "Graduate",
+      "Early Career",
+      "校招",
+      "春招",
+      "应届"
+    ]
+  },
+  "require_campus_keyword": true,
+  "http": {
+    "timeout_seconds": 20,
+    "delay_between_sites_seconds": 1.2,
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+  },
+  "notify": {
+    "email_to_default": "yangkaihui0113@163.com",
+    "smtp_host_default": "smtp.163.com",
+    "smtp_port_default": 465,
+    "send_empty_digest": false,
+    "max_jobs_per_message": 40
+  },
+  "state": {
+    "seen_json": "monitor/state/seen_jobs.json",
+    "seen_csv": "monitor/state/seen_jobs.csv",
+    "last_run_json": "monitor/state/last_run.json"
+  }
+}

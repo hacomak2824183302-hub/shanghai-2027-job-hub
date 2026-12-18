@@ -1,0 +1,75 @@
+name: Shanghai 2027 Job Monitor
+
+on:
+  schedule:
+    # 每天 UTC 01:00 = 北京时间 09:00 自动运行（GitHub 免费云端，0 token）
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+    inputs:
+      init_mode:
+        description: "是否仅初始化去重库（true = 不发提醒）"
+        required: false
+        default: "false"
+      use_playwright:
+        description: "是否启用 Playwright 抓取动态 JS 站点（较慢但覆盖更广）"
+        required: false
+        default: "false"
+      loose_campus:
+        description: "是否放宽校招关键词（true = 只要上海+岗位词）"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: pip install -r monitor/requirements.txt
+
+      - name: Install Playwright (optional)
+        if: ${{ github.event.inputs.use_playwright == 'true' }}
+        run: |
+          pip install playwright
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Run monitor script
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST || 'smtp.163.com' }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT || '465' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO || 'yangkaihui0113@163.com' }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
+        run: |
+          ARGS=""
+          if [ "${{ github.event.inputs.init_mode }}" = "true" ]; then ARGS="$ARGS --init"; fi
+          if [ "${{ github.event.inputs.use_playwright }}" = "true" ]; then ARGS="$ARGS --use-playwright"; fi
+          if [ "${{ github.event.inputs.loose_campus }}" = "true" ]; then ARGS="$ARGS --loose-campus"; fi
+          python monitor/monitor.py $ARGS
+
+      - name: Commit updated dedup state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add monitor/state/seen_jobs.json monitor/state/seen_jobs.csv monitor/state/last_run.json
+          if git diff --cached --quiet; then
+            echo "No state changes to commit."
+          else
+            git commit -m "chore: update seen jobs state [skip ci]"
+            git push
+          fi

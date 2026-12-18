@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2027 上海外企春招投递看板 · 杨开慧定制版</title>
+<style>
+  :root {
+    --bg: #faf7f5;
+    --bg-soft: #f3eeea;
+    --card: #ffffff;
+    --ink: #2a3338;
+    --ink-soft: #636f76;
+    --ink-muted: #8b969c;
+    --line: rgba(42, 51, 56, 0.09);
+    --line-strong: rgba(42, 51, 56, 0.16);
+    --sage: #4f7c71;
+    --sage-bg: #ebf3f0;
+    --sage-border: rgba(79, 124, 113, 0.25);
+    --rose: #c97b84;
+    --rose-bg: #fbf0f1;
+    --rose-border: rgba(201, 123, 132, 0.28);
+    --amber: #b37d41;
+    --amber-bg: #faf3e9;
+    --blue: #5278a0;
+    --blue-bg: #edf3f9;
+    --purple: #7d6b99;
+    --purple-bg: #f3f0f8;
+    --gray-bg: #f1f0ee;
+    --shadow-sm: 0 2px 10px rgba(42, 51, 56, 0.04);
+    --shadow-md: 0 10px 28px rgba(42, 51, 56, 0.08);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background:
+      radial-gradient(900px 420px at 8% -5%, rgba(201, 123, 132, 0.11), transparent 60%),
+      radial-gradient(880px 420px at 92% 0%, rgba(79, 124, 113, 0.12), transparent 60%),
+      var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1420px;
+    margin: 0 auto;
+    padding: 28px 24px 64px;
+  }
+
+  /* Header */
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+
+  .hero-badge-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .pill-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+  }
+
+  .pill-tag.accent {
+    background: var(--sage-bg);
+    border-color: var(--sage-border);
+    color: var(--sage);
+  }
+
+  .pill-tag.rose {
+    background: var(--rose-bg);
+    border-color: var(--rose-border);
+    color: var(--rose);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(24px, 3vw, 31px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .subtitle {
+    margin: 6px 0 0;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  button, select, input, textarea {
+    font-family: inherit;
+    font-size: inherit;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+    border-color: rgba(42, 51, 56, 0.25);
+  }
+
+  .btn.primary {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: #fff;
+  }
+
+  .btn.primary:hover {
+    background: #436c62;
+    border-color: #436c62;
+  }
+
+  .btn.soft-rose {
+    background: var(--rose-bg);
+    border-color: var(--rose-border);
+    color: #a95b65;
+  }
+
+  .btn.sm {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .btn.icon-only {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  /* Stats Dashboard */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: all 0.18s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: transparent;
+    transition: background 0.18s ease;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .stat-card.s-total::after { background: var(--sage); }
+  .stat-card.s-applied::after { background: var(--blue); }
+  .stat-card.s-interview::after { background: var(--amber); }
+  .stat-card.s-offer::after { background: var(--rose); }
+
+  .stat-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  .stat-value {
+    margin-top: 8px;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  .stat-card.s-total .stat-value { color: var(--ink); }
+  .stat-card.s-applied .stat-value { color: var(--blue); }
+  .stat-card.s-interview .stat-value { color: var(--amber); }
+  .stat-card.s-offer .stat-value { color: var(--rose); }
+
+  .stat-foot {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* Progress Strip */
+  .progress-strip {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .progress-strip-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+
+  .progress-bar-track {
+    width: 100%;
+    height: 8px;
+    background: var(--bg-soft);
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+  }
+
+  .progress-seg {
+    height: 100%;
+    transition: width 0.3s ease;
+  }
+
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .legend-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .legend-chip:hover {
+    border-color: var(--line-strong);
+    background: #fff;
+  }
+
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  /* Filter Toolbar */
+  .toolbar {
+    position: sticky;
+    top: 10px;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
+    box-shadow: 0 8px 24px rgba(42, 51, 56, 0.06);
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1 1 260px;
+    min-width: 210px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-muted);
+    font-size: 14px;
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 9px 34px 9px 36px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13.5px;
+    outline: none;
+    transition: all 0.16s ease;
+  }
+
+  .search-input:focus {
+    background: #fff;
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(79, 124, 113, 0.12);
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    cursor: pointer;
+    font-size: 15px;
+    display: none;
+    padding: 2px 4px;
+  }
+
+  .filter-select {
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: #fff;
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .filter-select:focus {
+    border-color: var(--sage);
+  }
+
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    flex: 1 1 auto;
+  }
+
+  .chip {
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .chip:hover {
+    border-color: var(--sage-border);
+    color: var(--ink);
+  }
+
+  .chip.active {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: #fff;
+  }
+
+  .toggle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink-soft);
+    font-size: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .toggle-pill input {
+    margin: 0;
+    accent-color: var(--rose);
+  }
+
+  .view-switch {
+    display: inline-flex;
+    background: var(--bg-soft);
+    border-radius: 999px;
+    padding: 3px;
+    border: 1px solid var(--line);
+  }
+
+  .view-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .view-btn.active {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .result-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin: 0 4px 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* Card Grid */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(365px, 1fr));
+    gap: 16px;
+  }
+
+  .job-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 18px 18px 15px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+
+  .job-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(79, 124, 113, 0.25);
+  }
+
+  .job-card.is-priority {
+    border-color: rgba(201, 123, 132, 0.26);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .badge-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    background: var(--gray-bg);
+    color: var(--ink-soft);
+  }
+
+  .badge.src-filtered { background: var(--blue-bg); color: var(--blue); }
+  .badge.src-supp { background: var(--purple-bg); color: var(--purple); }
+  .badge.priority { background: var(--rose-bg); color: #a95b65; }
+  .badge.cat-pet { background: #fdf0e7; color: #a86437; }
+  .badge.cat-beauty { background: #fceef2; color: #a95875; }
+  .badge.cat-sport { background: #e9f3f1; color: #3d7567; }
+  .badge.cat-luxury { background: #f2eef8; color: #6c578f; }
+  .badge.cat-fmcg { background: #eef4eb; color: #567346; }
+  .badge.cat-tech { background: #ebf1f8; color: #46698e; }
+
+  .card-top-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .star-btn {
+    border: 1px solid var(--line);
+    background: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: #c5cbd0;
+    transition: all 0.14s ease;
+  }
+
+  .star-btn:hover { transform: scale(1.06); }
+  .star-btn.starred {
+    color: #e09c44;
+    background: #fff8ed;
+    border-color: rgba(224, 156, 68, 0.35);
+  }
+
+  .status-select {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .status-未投递 { background: var(--gray-bg); color: #5f696f; border-color: rgba(95,105,111,0.16); }
+  .status-已收藏 { background: #fef7e6; color: #a77426; border-color: rgba(167,116,38,0.24); }
+  .status-已投递 { background: var(--blue-bg); color: var(--blue); border-color: rgba(82,120,160,0.24); }
+  .status-测评中 { background: var(--purple-bg); color: var(--purple); border-color: rgba(125,107,153,0.24); }
+  .status-面试中 { background: var(--amber-bg); color: var(--amber); border-color: rgba(179,125,65,0.28); }
+  .status-终面 { background: #fff0e6; color: #b8622f; border-color: rgba(184,98,47,0.28); }
+  .status-拿Offer { background: var(--sage-bg); color: var(--sage); border-color: var(--sage-border); }
+  .status-已挂 { background: #f5ecec; color: #9a6c6c; border-color: rgba(154,108,108,0.22); }
+
+  .card-title-wrap h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.32;
+  }
+
+  .brand-sub {
+    margin-top: 2px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  .meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .meta-pill {
+    font-size: 11.5px;
+    padding: 3px 8px;
+    border-radius: 7px;
+    background: var(--bg);
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+  }
+
+  .meta-pill.salary {
+    font-weight: 700;
+    color: var(--ink);
+    background: #f5f2ee;
+  }
+
+  .meta-pill.ok {
+    background: var(--sage-bg);
+    color: var(--sage);
+    border-color: var(--sage-border);
+  }
+
+  .meta-pill.bonus-hot {
+    background: var(--rose-bg);
+    color: #a95b65;
+    border-color: var(--rose-border);
+    font-weight: 600;
+  }
+
+  .meta-pill.ac-btn {
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .meta-pill.ac-btn:hover {
+    border-color: var(--sage);
+  }
+
+  .meta-pill.ac-no {
+    background: var(--sage-bg);
+    color: var(--sage);
+    border-color: var(--sage-border);
+  }
+
+  .meta-pill.ac-yes {
+    background: var(--rose-bg);
+    color: #a95b65;
+    border-color: var(--rose-border);
+  }
+
+  .role-line {
+    font-size: 13px;
+    color: var(--ink);
+    background: linear-gradient(90deg, rgba(79,124,113,0.06), transparent);
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--sage);
+  }
+
+  .wlb-box {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    font-size: 12.2px;
+    color: var(--ink-soft);
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 9px 11px;
+    border: 1px solid var(--line);
+  }
+
+  .wlb-row strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .reason-line {
+    font-size: 12.2px;
+    color: var(--ink-soft);
+  }
+
+  .interview-line {
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  /* Checklist pills */
+  .stage-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .stage-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.14s ease;
+  }
+
+  .stage-check input {
+    margin: 0;
+    width: 12px;
+    height: 12px;
+    accent-color: var(--sage);
+    cursor: pointer;
+  }
+
+  .stage-check.checked {
+    background: var(--sage-bg);
+    border-color: var(--sage-border);
+    color: var(--sage);
+    font-weight: 600;
+  }
+
+  /* Memo */
+  .memo-area {
+    width: 100%;
+    min-height: 58px;
+    resize: vertical;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    font-size: 12.5px;
+    color: var(--ink);
+    background: #fcfbfa;
+    outline: none;
+    transition: all 0.15s ease;
+  }
+
+  .memo-area:focus {
+    background: #fff;
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(79, 124, 113, 0.1);
+  }
+
+  .memo-area::placeholder {
+    color: #aab3b8;
+  }
+
+  .card-footer {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    background: var(--sage);
+    color: #fff;
+    transition: all 0.15s ease;
+  }
+
+  .link-btn:hover {
+    background: #436c62;
+    transform: translateY(-1px);
+  }
+
+  .link-btn.secondary {
+    background: var(--sage-bg);
+    color: var(--sage);
+    border: 1px solid var(--sage-border);
+  }
+
+  .link-btn.secondary:hover {
+    background: #dfece7;
+  }
+
+  .saved-hint {
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  /* Table View */
+  .table-wrap {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: auto;
+    max-height: 72vh;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1080px;
+    font-size: 13px;
+  }
+
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #f6f3f0;
+    color: var(--ink-soft);
+    font-weight: 600;
+    font-size: 12px;
+    text-align: left;
+    padding: 12px 12px;
+    border-bottom: 1px solid var(--line-strong);
+    white-space: nowrap;
+  }
+
+  tbody td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  tbody tr:hover {
+    background: #fcfaf8;
+  }
+
+  .tbl-memo-preview {
+    max-width: 210px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+
+  .tbl-memo-preview:hover {
+    color: var(--sage);
+    text-decoration: underline;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(34, 42, 46, 0.36);
+    backdrop-filter: blur(4px);
+    z-index: 50;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal {
+    width: min(640px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--card);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 24px 60px rgba(28, 35, 40, 0.22);
+    border: 1px solid var(--line);
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .modal-header h2 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.3;
+  }
+
+  .modal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  .field input, .field select, .field textarea {
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 13px;
+    background: #fff;
+    color: var(--ink);
+    outline: none;
+  }
+
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(79, 124, 113, 0.12);
+  }
+
+  .modal-info-block {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    font-size: 12.8px;
+    color: var(--ink-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .modal-info-block strong {
+    color: var(--ink);
+  }
+
+  /* Live Radar Panel */
+  .radar-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .radar-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .radar-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .radar-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--sage);
+    box-shadow: 0 0 0 4px rgba(79, 124, 113, 0.16);
+    flex-shrink: 0;
+  }
+
+  .radar-dot.idle {
+    background: #c8c1b9;
+    box-shadow: 0 0 0 4px rgba(200, 193, 185, 0.18);
+  }
+
+  .radar-summary {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin-top: 6px;
+  }
+
+  .radar-body {
+    margin-top: 12px;
+    display: none;
+  }
+
+  .radar-body.open {
+    display: block;
+  }
+
+  .radar-jobs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .radar-job-item {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .radar-job-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+
+  .radar-job-meta {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  .radar-attn {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: var(--amber-bg);
+    border: 1px solid rgba(179, 125, 65, 0.25);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    color: #8c5f2b;
+  }
+
+  .radar-attn a {
+    color: var(--sage);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .radar-attn a:hover {
+    text-decoration: underline;
+  }
+
+  /* Empty state */
+  .empty-state {
+    background: var(--card);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-lg);
+    padding: 52px 24px;
+    text-align: center;
+    color: var(--ink-soft);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(42, 51, 56, 0.94);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    z-index: 80;
+    box-shadow: var(--shadow-md);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 32px;
+  }
+
+  @media (max-width: 960px) {
+    .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .toolbar { position: static; }
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 18px 14px 48px; }
+    .card-grid { grid-template-columns: 1fr; }
+    .modal-grid { grid-template-columns: 1fr; }
+    .stat-value { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="hero">
+    <div>
+      <div class="hero-badge-row">
+        <span class="pill-tag accent">✦ 2027 春招本地打卡</span>
+        <span class="pill-tag">已筛选 40 + 公司补充 22</span>
+        <span class="pill-tag rose" id="streakBadge">今日尚未打卡</span>
+      </div>
+      <h1>上海外企春招投递看板</h1>
+      <p class="subtitle">数据仅来自「已筛选」与「公司补充」两个工作表 · 所有修改自动保存在当前浏览器 localStorage</p>
+    </div>
+    <div class="hero-actions">
+      <button class="btn primary" id="exportCsvBtn">↓ 导出最新 CSV</button>
+      <button class="btn" id="exportJsonBtn">备份 JSON</button>
+      <button class="btn" id="importJsonBtn">导入备份</button>
+      <input type="file" id="importFileInput" accept=".json,application/json" style="display:none" />
+    </div>
+  </header>
+
+  <!-- KPI Stats -->
+  <section class="stats-grid" aria-label="投递统计看板">
+    <div class="stat-card s-total" data-quick-status="">
+      <div class="stat-label"><span>总公司数</span><span>✦</span></div>
+      <div class="stat-value" id="statTotal">0</div>
+      <div class="stat-foot" id="statTotalSub">已筛选 40 · 补充 22</div>
+    </div>
+    <div class="stat-card s-applied" data-quick-status="APPLIED_GROUP">
+      <div class="stat-label"><span>已投递数</span><span>↗</span></div>
+      <div class="stat-value" id="statApplied">0</div>
+      <div class="stat-foot" id="statAppliedSub">含测评/面试/终面/Offer</div>
+    </div>
+    <div class="stat-card s-interview" data-quick-status="INTERVIEW_GROUP">
+      <div class="stat-label"><span>面试中数</span><span>◌</span></div>
+      <div class="stat-value" id="statInterview">0</div>
+      <div class="stat-foot" id="statInterviewSub">含面试中与终面</div>
+    </div>
+    <div class="stat-card s-offer" data-quick-status="拿Offer">
+      <div class="stat-label"><span>拿 Offer 数</span><span>✿</span></div>
+      <div class="stat-value" id="statOffer">0</div>
+      <div class="stat-foot" id="statOfferSub">加油，好消息在路上</div>
+    </div>
+  </section>
+
+  <!-- Status breakdown strip -->
+  <section class="progress-strip">
+    <div class="progress-strip-top">
+      <span id="progressSummaryText">当前投递进度：0 / 62 家已进入流程</span>
+      <span id="lastSavedText">本地自动保存已就绪</span>
+    </div>
+    <div class="progress-bar-track" id="progressBarTrack"></div>
+    <div class="legend-row" id="legendRow"></div>
+  </section>
+
+  <!-- Live Radar Panel -->
+  <section class="radar-card" id="radarSection">
+    <div class="radar-head">
+      <div class="radar-title">
+        <span class="radar-dot idle" id="radarDot"></span>
+        <span>最新监测到的开放岗位</span>
+        <span class="pill-tag" id="radarBadge">待同步</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn sm" id="radarToggleBtn" type="button">展开详情</button>
+      </div>
+    </div>
+    <div class="radar-summary" id="radarSummary">正在读取监控状态…</div>
+    <div class="radar-body" id="radarBody"></div>
+  </section>
+
+  <!-- Filter toolbar -->
+  <section class="toolbar">
+    <div class="toolbar-row">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="text" class="search-input" id="searchInput" placeholder="搜索公司、品牌、岗位、语言加分、WLB、备注..." />
+        <button class="search-clear" id="searchClear" title="清空搜索">×</button>
+      </div>
+      <select class="filter-select" id="sourceFilter" title="工作表来源">
+        <option value="">全部来源 (62)</option>
+        <option value="已筛选">已筛选 (40)</option>
+        <option value="公司补充">公司补充 (22)</option>
+      </select>
+      <select class="filter-select" id="acFilter" title="是否含 AC 群面">
+        <option value="">全部面试形式</option>
+        <option value="不含AC">明确非AC / 无群面</option>
+        <option value="1v1无群面提示">1v1为主（未标AC）</option>
+        <option value="未提及AC">未提及AC（建议确认）</option>
+        <option value="含AC">含AC / 群面</option>
+      </select>
+      <select class="filter-select" id="wlbFilter" title="WLB / 年假">
+        <option value="">全部 WLB / 年假</option>
+        <option value="leave-15-20">15–20天年假</option>
+        <option value="leave-15">15天起步/左右</option>
+        <option value="leave-12-15">12–15天年假</option>
+        <option value="leave-10-15">10–15天年假</option>
+        <option value="hybrid">弹性 / 混合办公</option>
+        <option value="low-ot">神仙WLB / 极少加班</option>
+      </select>
+      <select class="filter-select" id="statusFilter" title="投递进度">
+        <option value="">全部投递进度</option>
+        <option value="未投递">未投递</option>
+        <option value="已收藏">已收藏</option>
+        <option value="已投递">已投递</option>
+        <option value="测评中">测评中</option>
+        <option value="面试中">面试中</option>
+        <option value="终面">终面</option>
+        <option value="拿Offer">拿 Offer</option>
+        <option value="已挂">已挂</option>
+      </select>
+      <select class="filter-select" id="sortSelect" title="排序方式">
+        <option value="default">默认顺序</option>
+        <option value="star">星标优先</option>
+        <option value="salaryDesc">起薪从高到低</option>
+        <option value="leaveDesc">年假从高到低</option>
+        <option value="status">按投递进度</option>
+      </select>
+    </div>
+
+    <div class="toolbar-row">
+      <div class="chip-group" id="categoryChips"></div>
+      <label class="toggle-pill"><input type="checkbox" id="priorityOnly" /> 重点关注</label>
+      <label class="toggle-pill"><input type="checkbox" id="starOnly" /> 仅看星标</label>
+      <button class="btn sm" id="resetFiltersBtn">重置筛选</button>
+      <div class="view-switch" role="group" aria-label="视图切换">
+        <button class="view-btn active" data-view="card">卡片</button>
+        <button class="view-btn" data-view="table">表格</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="result-meta">
+    <span id="resultCount">显示 62 / 62 家公司</span>
+    <span>提示：点击卡片上的「面试形式」标签可手动切换是否含 AC；建议定期点击右上角「备份 JSON」防清缓存</span>
+  </div>
+
+  <main id="contentArea"></main>
+
+  <footer class="footer-note">
+    纯本地单页应用 · 0 服务器 / 0 数据库 / 0 Token 消耗 · 数据来源：`已筛选` 与 `公司补充` 工作表
+  </footer>
+</div>
+
+<!-- Detail / Edit Modal -->
+<div class="modal-backdrop" id="detailModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <div>
+        <div class="badge-list" id="modalBadges" style="margin-bottom:6px"></div>
+        <h2 id="modalTitle"></h2>
+      </div>
+      <button class="btn icon-only" id="modalCloseBtn" title="关闭">×</button>
+    </div>
+
+    <div class="modal-info-block" id="modalInfoBlock"></div>
+
+    <div class="modal-grid">
+      <div class="field">
+        <label>投递进度</label>
+        <select id="modalStatus"></select>
+      </div>
+      <div class="field">
+        <label>AC / 群面标记（可手动核实修改）</label>
+        <select id="modalAcOverride">
+          <option value="不含AC">明确非AC / 无群面</option>
+          <option value="1v1无群面提示">1v1为主（未标AC）</option>
+          <option value="未提及AC">未提及AC（建议确认）</option>
+          <option value="含AC">含AC / 群面</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>投递日期</label>
+        <input type="date" id="modalApplyDate" />
+      </div>
+      <div class="field">
+        <label>下次面试 / 测评日期</label>
+        <input type="date" id="modalNextDate" />
+      </div>
+    </div>
+
+    <div class="field" style="margin-bottom:12px">
+      <label>流程勾选</label>
+      <div class="stage-checks" id="modalChecks"></div>
+    </div>
+
+    <div class="field" style="margin-bottom:16px">
+      <label>备忘录 / 面试复盘记录</label>
+      <textarea id="modalMemo" rows="5" placeholder="可记录：岗位名称、网申账号、HR 联系方式、面试题复盘、薪资沟通、感受等..."></textarea>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <div class="footer-links" id="modalLinks"></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn" id="modalStarBtn">☆ 星标</button>
+        <button class="btn primary" id="modalSaveBtn">完成</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const COMPANIES_DATA = [{"id":"filtered-11","source":"已筛选","rank":11,"name":"耐克 Nike","category":"时尚运动","categoryGroup":"时尚运动","roles":"品牌营销 / 社媒运营 / 零售管培生","salaryMin":13,"salaryMax":17,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"上海总部环境极好，WLB出色，看重内容与活动执行","schedule":"双休（混合办公，部分团队周一至周四坐班）","annualLeave":"15–20天带薪年假 + 病假","holidayOvertime":"法定节假日 + 部分圣诞/新年福利假，大促/活动期偶有弹性","interview":"网申 → HR视频初面(看品牌热爱度+英文) → 业务面试(考社媒案例/活动策划) → 总监终面（支持线上）","acStatus":"未提及AC","urlText":"jobs.nike.com","urls":["https://jobs.nike.com"],"defaultStatus":"未投递","priority":true},{"id":"filtered-12","source":"已筛选","rank":12,"name":"阿迪达斯 adidas","category":"时尚运动","categoryGroup":"时尚运动","roles":"品牌传播 / 数字营销 / 管培生","salaryMin":12,"salaryMax":16,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"运动时尚氛围好，女性员工占比高","schedule":"双休（弹性/混合办公）","annualLeave":"15天起步带薪年假 + 全薪病假","holidayOvertime":"法定节假日 + 圣诞假/福利假，不倡导无效加班","interview":"网申 → HR视频初面(看品牌热爱度+英文) → 业务面试(考社媒案例/活动策划) → 总监终面（支持线上）","acStatus":"未提及AC","urlText":"careers.adidas-group.com","urls":["https://careers.adidas-group.com"],"defaultStatus":"未投递","priority":true},{"id":"filtered-13","source":"已筛选","rank":13,"name":"露露乐蒙 lululemon","category":"时尚运动","categoryGroup":"时尚运动","roles":"品牌活动 / 社区营销 / 社媒运营","salaryMin":12,"salaryMax":16,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"女性友好度极高，极度看重品牌温度与社区内容","schedule":"双休（办公室岗位；门店轮休）","annualLeave":"12–15天带薪年假 + 身心健康假","holidayOvertime":"法定节假日，社区活动多在周末可调休","interview":"网申 → HR视频初面(看品牌热爱度+英文) → 业务面试(考社媒案例/活动策划) → 总监终面（支持线上）","acStatus":"未提及AC","urlText":"careers.lululemon.com","urls":["https://careers.lululemon.com"],"defaultStatus":"未投递","priority":false},{"id":"filtered-27","source":"已筛选","rank":27,"name":"亚玛芬 Amer Sports (始祖鸟 / 萨洛蒙)","category":"时尚运动","categoryGroup":"时尚运动","roles":"品牌市场 / PR / 内容营销专员","salaryMin":12,"salaryMax":16,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"户外奢品爆发期，上海总部岗位成长性极强","schedule":"双休（办公室岗位）","annualLeave":"12–15天带薪年假 + 病假","holidayOvertime":"法定节假日，户外/品牌活动偶有周末支持可调休","interview":"网申 → HR视频初面(看品牌热爱度+英文) → 业务面试(考社媒案例/活动策划) → 总监终面（支持线上）","acStatus":"未提及AC","urlText":"www.amersports.com/careers","urls":["https://www.amersports.com/careers"],"defaultStatus":"未投递","priority":false},{"id":"filtered-32","source":"已筛选","rank":32,"name":"戴森 Dyson","category":"快消生活","categoryGroup":"快消生活","roles":"市场传播 / 社媒内容 / PR专员","salaryMin":13,"salaryMax":17,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"工业美学与生活方式标杆，起薪高","schedule":"双休（弹性工作制）","annualLeave":"15天起步带薪年假","holidayOvertime":"法定节假日，外企规范较少加班","interview":"网申+在线测评 → HR初面(英文沟通) → 2~3轮业务面(重逻辑与案例复盘) → 终面（全程线上友好）","acStatus":"未提及AC","urlText":"careers.dyson.com","urls":["https://careers.dyson.com"],"defaultStatus":"未投递","priority":true},{"id":"filtered-33","source":"已筛选","rank":33,"name":"乐高集团 LEGO","category":"快消生活","categoryGroup":"快消生活","roles":"品牌营销 / 内容策划 / 管培生","salaryMin":12,"salaryMax":16,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"北欧外企天花板，氛围超级有爱不卷","schedule":"双休（混合办公，氛围极好）","annualLeave":"15–20天带薪年假 + 带薪病假","holidayOvertime":"法定节假日 + 家庭友好假/圣诞福利","interview":"网申+测评(部分) → HR初面(中英文) → 业务1v1面(重经历匹配) → 总监终面（支持线上面试）","acStatus":"1v1无群面提示","urlText":"www.lego.com/careers","urls":["https://www.lego.com/careers"],"defaultStatus":"未投递","priority":true},{"id":"filtered-34","source":"已筛选","rank":34,"name":"勃林格殷格翰 BI (动保宠物健康)","category":"宠物食品","categoryGroup":"宠物","roles":"市场传播 / 数字营销管培生","salaryMin":12,"salaryMax":16,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"德企医药动保巨头，宠物健康板块稳定高薪","schedule":"双休（德企/美企医药，WLB极佳）","annualLeave":"15天起步带薪年假 + 12天全薪病假","holidayOvertime":"法定节假日 + 公司福利假，几乎不加班","interview":"网申+在线测评 → HR视频初面(爱宠背景加分) → 业务1v1面(考内容/电商案例) → 总监终面（可线上）","acStatus":"1v1无群面提示","urlText":"www.boehringer-ingelheim.cn/careers","urls":["https://www.boehringer-ingelheim.cn/careers"],"defaultStatus":"未投递","priority":false},{"id":"filtered-35","source":"已筛选","rank":35,"name":"昂跑 On Running","category":"时尚运动","categoryGroup":"时尚运动","roles":"品牌活动 / PR / 社媒内容专员","salaryMin":12,"salaryMax":15,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"瑞士新锐高端运动，年轻时尚调性极好","schedule":"双休（瑞士外企，弹性办公）","annualLeave":"15天左右带薪年假","holidayOvertime":"法定节假日，跑步活动偶有周末调休","interview":"网申 → HR视频初面(看品牌热爱度+英文) → 业务面试(考社媒案例/活动策划) → 总监终面（支持线上）","acStatus":"未提及AC","urlText":"www.on.com/en-us/careers","urls":["https://www.on.com/en-us/careers"],"defaultStatus":"未投递","priority":false},{"id":"filtered-40","source":"已筛选","rank":40,"name":"苹果 Apple (上海零售/市场)","category":"科技生活","categoryGroup":"科技生活","roles":"零售体验 / 营销支持 / 传播","salaryMin":13,"salaryMax":18,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"顶级外企福利与多元包容文化","schedule":"双休（办公室；零售排班做五休二）","annualLeave":"12–15天起步带薪年假 + 病假","holidayOvertime":"法定节假日，加班按法规发加班费/调休","interview":"网申+在线测评 → HR初面(英文沟通) → 2~3轮业务面(重逻辑与案例复盘) → 终面（全程线上友好）","acStatus":"未提及AC","urlText":"www.apple.com/careers/cn","urls":["https://www.apple.com/careers/cn"],"defaultStatus":"未投递","priority":false},{"id":"filtered-47","source":"已筛选","rank":47,"name":"默沙东动保 MSD Animal Health","category":"宠物食品","categoryGroup":"宠物","roles":"市场部 / 社媒传播 / 项目专员","salaryMin":12,"salaryMax":15,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"医药外企动保线，稳定且薪资扎实","schedule":"双休（德企/美企医药，WLB极佳）","annualLeave":"15天起步带薪年假 + 12天全薪病假","holidayOvertime":"法定节假日 + 公司福利假，几乎不加班","interview":"网申+在线测评 → HR视频初面(爱宠背景加分) → 业务1v1面(考内容/电商案例) → 总监终面（可线上）","acStatus":"1v1无群面提示","urlText":"jobs.msd.com","urls":["https://jobs.msd.com"],"defaultStatus":"未投递","priority":false},{"id":"filtered-50","source":"已筛选","rank":50,"name":"盟可睐 Moncler","category":"时尚奢品","categoryGroup":"时尚奢品","roles":"PR / CRM / 活动执行专员","salaryMin":12,"salaryMax":15,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"高端奢华户外羽绒，时装秀/活动调性高","schedule":"双休（办公室岗位）","annualLeave":"12–15天带薪年假","holidayOvertime":"法定节假日，大秀/活动期偶有弹性","interview":"网申 → HR视频初面(看气质+英文) → 业务1v1面(深挖活动/PR经历) → 总监终面（多为线上）","acStatus":"1v1无群面提示","urlText":"www.monclergroup.com/en/careers","urls":["https://www.monclergroup.com/en/careers"],"defaultStatus":"未投递","priority":false},{"id":"filtered-52","source":"已筛选","rank":52,"name":"保乐力加 Pernod Ricard","category":"快消生活","categoryGroup":"快消生活","roles":"品牌营销 / PR / 数字传播管培生","salaryMin":12,"salaryMax":16,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"洋酒奢品外企，时尚派对与PR资源丰富","schedule":"双休（弹性/混合办公）","annualLeave":"15天起步带薪年假 + 福利假","holidayOvertime":"法定节假日，活动多但注重调休与WLB","interview":"网申+测评(部分) → HR初面(中英文) → 业务1v1面(重经历匹配) → 总监终面（支持线上面试）","acStatus":"1v1无群面提示","urlText":"www.pernod-ricard.com/en/careers","urls":["https://www.pernod-ricard.com/en/careers"],"defaultStatus":"未投递","priority":false},{"id":"filtered-53","source":"已筛选","rank":53,"name":"帝亚吉欧 Diageo","category":"快消生活","categoryGroup":"快消生活","roles":"市场管培生 / 品牌体验 / PR","salaryMin":12,"salaryMax":16,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"全球烈酒巨头，多元包容与女性职场口碑好","schedule":"双休（弹性/混合办公）","annualLeave":"15天起步带薪年假 + 福利假","holidayOvertime":"法定节假日，活动多但注重调休与WLB","interview":"网申+测评(部分) → HR初面(中英文) → 业务1v1面(重经历匹配) → 总监终面（支持线上面试）","acStatus":"1v1无群面提示","urlText":"www.diageo.com/en/careers","urls":["https://www.diageo.com/en/careers"],"defaultStatus":"未投递","priority":false},{"id":"filtered-54","source":"已筛选","rank":54,"name":"轩尼诗 / 酩悦 Moët Hennessy","category":"快消生活","categoryGroup":"快消生活","roles":"品牌传播 / PR / 活动执行专员","salaryMin":12,"salaryMax":16,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"LVMH旗下酒类线，高端生活方式调性","schedule":"双休（弹性/混合办公）","annualLeave":"15天起步带薪年假 + 福利假","holidayOvertime":"法定节假日，活动多但注重调休与WLB","interview":"网申+测评(部分) → HR初面(中英文) → 业务1v1面(重经历匹配) → 总监终面（支持线上面试）","acStatus":"1v1无群面提示","urlText":"www.lvmh.com/talents","urls":["https://www.lvmh.com/talents"],"defaultStatus":"未投递","priority":false},{"id":"filtered-131","source":"已筛选","rank":131,"name":"利洁时 Reckitt","category":"快消生活","categoryGroup":"快消生活","roles":"市场营销 / 数字内容管培生","salaryMin":12,"salaryMax":16,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"滴露/杜蕾斯母公司，营销玩法极其大胆有趣","schedule":"双休（规范欧洲/美系外企，极少加班）","annualLeave":"12–15天带薪年假 + 全薪病假","holidayOvertime":"法定节假日，节日关怀与年假充足","interview":"网申+测评(部分) → HR初面(中英文) → 业务1v1面(重经历匹配) → 总监终面（支持线上面试）","acStatus":"1v1无群面提示","urlText":"careers.reckitt.com","urls":["https://careers.reckitt.com"],"defaultStatus":"未投递","priority":false},{"id":"filtered-133","source":"已筛选","rank":133,"name":"Kimberly-Clark 金佰利 (高洁丝 / 舒洁)","category":"快消生活","categoryGroup":"快消生活","roles":"品牌营销 / 数字内容管培生","salaryMin":12,"salaryMax":15,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"女性护理品牌高洁丝母公司，女性友好度高","schedule":"双休（规范欧洲/美系外企，极少加班）","annualLeave":"12–15天带薪年假 + 全薪病假","holidayOvertime":"法定节假日，节日关怀与年假充足","interview":"网申+测评(部分) → HR初面(中英文) → 业务1v1面(重经历匹配) → 总监终面（支持线上面试）","acStatus":"1v1无群面提示","urlText":"www.careersatkc.com","urls":["https://www.careersatkc.com"],"defaultStatus":"未投递","priority":false},{"id":"filtered-135","source":"已筛选","rank":135,"name":"Haleon 赫力昂 (舒适达 / 善存)","category":"快消生活","categoryGroup":"快消生活","roles":"品牌营销 / 数字营销管培生","salaryMin":12,"salaryMax":16,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"全球消费健康龙头，薪酬福利极具竞争力","schedule":"双休（规范欧洲/美系外企，极少加班）","annualLeave":"12–15天带薪年假 + 全薪病假","holidayOvertime":"法定节假日，节日关怀与年假充足","interview":"网申+测评(部分) → HR初面(中英文) → 业务1v1面(重经历匹配) → 总监终面（支持线上面试）","acStatus":"1v1无群面提示","urlText":"www.haleon.com/careers","urls":["https://www.haleon.com/careers"],"defaultStatus":"未投递","priority":false},{"id":"filtered-138","source":"已筛选","rank":138,"name":"Philips 飞利浦 (个护 / 健康生活)","category":"快消生活","categoryGroup":"快消生活","roles":"品牌市场 / 社媒内容 / PR专员","salaryMin":12,"salaryMax":15,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"荷企健康生活标杆，电动牙刷/美容仪线好","schedule":"双休（规范欧洲/美系外企，极少加班）","annualLeave":"12–15天带薪年假 + 全薪病假","holidayOvertime":"法定节假日，节日关怀与年假充足","interview":"网申+测评(部分) → HR初面(中英文) → 业务1v1面(重经历匹配) → 总监终面（支持线上面试）","acStatus":"1v1无群面提示","urlText":"www.careers.philips.com","urls":["https://www.careers.philips.com"],"defaultStatus":"未投递","priority":false},{"id":"filtered-141","source":"已筛选","rank":141,"name":"BSH 博西家电 (博世 / 西门子家电)","category":"快消生活","categoryGroup":"快消生活","roles":"品牌市场 / 数字内容 / 管培生","salaryMin":12,"salaryMax":15,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"德系家电巨头，WLB与福利口碑极好","schedule":"双休（规范欧洲/美系外企，极少加班）","annualLeave":"12–15天带薪年假 + 全薪病假","holidayOvertime":"法定节假日，节日关怀与年假充足","interview":"网申+测评(部分) → HR初面(中英文) → 业务1v1面(重经历匹配) → 总监终面（支持线上面试）","acStatus":"1v1无群面提示","urlText":"www.bsh-group.com/cn/careers","urls":["https://www.bsh-group.com/cn/careers"],"defaultStatus":"未投递","priority":false},{"id":"filtered-149","source":"已筛选","rank":149,"name":"Heineken 喜力","category":"快消生活","categoryGroup":"快消生活","roles":"品牌传播 / 数字营销 / 管培生","salaryMin":12,"salaryMax":16,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"荷企啤酒巨头，上海团队成长快","schedule":"双休（弹性/混合办公）","annualLeave":"15天起步带薪年假 + 福利假","holidayOvertime":"法定节假日，活动多但注重调休与WLB","interview":"网申+测评(部分) → HR初面(中英文) → 业务1v1面(重经历匹配) → 总监终面（支持线上面试）","acStatus":"1v1无群面提示","urlText":"careers.theheinekencompany.com","urls":["https://careers.theheinekencompany.com"],"defaultStatus":"未投递","priority":false},{"id":"filtered-150","source":"已筛选","rank":150,"name":"Carlsberg 嘉士伯 (1664 / 乌苏)","category":"快消生活","categoryGroup":"快消生活","roles":"品牌市场 / 社媒运营 / 活动执行","salaryMin":12,"salaryMax":15,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"法式白啤1664联名时尚感强","schedule":"双休（弹性/混合办公）","annualLeave":"15天起步带薪年假 + 福利假","holidayOvertime":"法定节假日，活动多但注重调休与WLB","interview":"网申+测评(部分) → HR初面(中英文) → 业务1v1面(重经历匹配) → 总监终面（支持线上面试）","acStatus":"1v1无群面提示","urlText":"www.carlsberggroup.com/careers","urls":["https://www.carlsberggroup.com/careers"],"defaultStatus":"未投递","priority":false},{"id":"filtered-158","source":"已筛选","rank":158,"name":"Airbnb 爱彼迎 / Booking 缤客","category":"科技生活","categoryGroup":"科技生活","roles":"市场营销 / 社媒内容 / 品牌合作","salaryMin":12,"salaryMax":16,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"西语/英语加分","reason":"全球旅游生活方式，西语+旅游管理本科强契合","schedule":"双休（弹性/混合办公，神仙WLB）","annualLeave":"15–20天带薪年假 + 全薪病假","holidayOvertime":"法定节假日 + 年底圣诞/新年连休假（部分如微软/谷歌/Adobe）","interview":"网申 → HR视频初面(看双语与服务意识) → 业务线面试 → 总监终面（多为线上）","acStatus":"未提及AC","urlText":"careers.airbnb.com","urls":["https://careers.airbnb.com"],"defaultStatus":"未投递","priority":false},{"id":"filtered-166","source":"已筛选","rank":166,"name":"Walt Disney 华特迪士尼 (上海)","category":"科技生活","categoryGroup":"科技生活","roles":"品牌营销 / 社媒内容 / IP授权传播","salaryMin":12,"salaryMax":16,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"梦幻造梦外企，内容创意与视觉叙事绝配","schedule":"双休（办公室岗位）","annualLeave":"15天左右带薪年假 + 乐园门票福利","holidayOvertime":"法定节假日，旺季活动期可调休","interview":"网申+测评(部分) → HR初面(中英文) → 业务1v1面(重经历匹配) → 总监终面（支持线上面试）","acStatus":"1v1无群面提示","urlText":"jobs.disneycareers.com","urls":["https://jobs.disneycareers.com"],"defaultStatus":"未投递","priority":false},{"id":"filtered-173","source":"已筛选","rank":173,"name":"Microsoft 微软 (上海市场/设计传播)","category":"科技生活","categoryGroup":"科技生活","roles":"市场传播 / 内容运营 / 活动支持","salaryMin":14,"salaryMax":18,"salaryRange":"15k–20k+","hukou":"符合稳落户","bonus":"英语加分","reason":"WLB神仙外企，福利顶级、女性友好度高","schedule":"双休（弹性/混合办公，神仙WLB）","annualLeave":"15–20天带薪年假 + 全薪病假","holidayOvertime":"法定节假日 + 年底圣诞/新年连休假（部分如微软/谷歌/Adobe）","interview":"网申+在线测评 → HR初面(英文沟通) → 2~3轮业务面(重逻辑与案例复盘) → 终面（全程线上友好）","acStatus":"未提及AC","urlText":"careers.microsoft.com","urls":["https://careers.microsoft.com"],"defaultStatus":"未投递","priority":true},{"id":"filtered-174","source":"已筛选","rank":174,"name":"Google 谷歌 (上海客户营销支持)","category":"科技生活","categoryGroup":"科技生活","roles":"数字营销顾问 / 品牌内容支持","salaryMin":15,"salaryMax":22,"salaryRange":"15k–20k+","hukou":"符合稳落户","bonus":"英语加分","reason":"全球顶级平台，视野与履历背书无敌","schedule":"双休（弹性/混合办公，神仙WLB）","annualLeave":"15–20天带薪年假 + 全薪病假","holidayOvertime":"法定节假日 + 年底圣诞/新年连休假（部分如微软/谷歌/Adobe）","interview":"网申+在线测评 → HR初面(英文沟通) → 2~3轮业务面(重逻辑与案例复盘) → 终面（全程线上友好）","acStatus":"未提及AC","urlText":"careers.google.com","urls":["https://careers.google.com"],"defaultStatus":"未投递","priority":false},{"id":"filtered-175","source":"已筛选","rank":175,"name":"Adobe 奥多比 (上海)","category":"科技生活","categoryGroup":"科技生活","roles":"创意社区营销 / 品牌传播 / 活动","salaryMin":13,"salaryMax":18,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"设计软件巨头，完美发挥创意产业背景","schedule":"双休（弹性/混合办公，神仙WLB）","annualLeave":"15–20天带薪年假 + 全薪病假","holidayOvertime":"法定节假日 + 年底圣诞/新年连休假（部分如微软/谷歌/Adobe）","interview":"网申+在线测评 → HR初面(英文沟通) → 2~3轮业务面(重逻辑与案例复盘) → 终面（全程线上友好）","acStatus":"未提及AC","urlText":"careers.adobe.com","urls":["https://careers.adobe.com"],"defaultStatus":"未投递","priority":false},{"id":"filtered-176","source":"已筛选","rank":176,"name":"Tesla 特斯拉 (上海市场/传播)","category":"科技生活","categoryGroup":"科技生活","roles":"品牌传播 / 活动执行 / 社媒运营","salaryMin":12,"salaryMax":16,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"直营品牌传播，效率高、成长快","schedule":"双休（市场/传播偏快节奏）","annualLeave":"10–15天带薪年假","holidayOvertime":"法定节假日，新车发布期可能需加班","interview":"网申+测评 → HR视频初面 → 业务1v1面(活动/传播案例) → 总监终面（支持线上面试）","acStatus":"1v1无群面提示","urlText":"www.tesla.cn/careers","urls":["https://www.tesla.cn/careers"],"defaultStatus":"未投递","priority":false},{"id":"filtered-177","source":"已筛选","rank":177,"name":"Porsche 保时捷 (上海中国总部)","category":"科技生活","categoryGroup":"科技生活","roles":"品牌体验 / PR / 数字营销专员","salaryMin":12,"salaryMax":16,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"奢华汽车生活方式，活动与审美标准极高","schedule":"双休（德企/北欧车企，WLB很好）","annualLeave":"15天起步带薪年假 + 福利假","holidayOvertime":"法定节假日 + 暑期/年底福利休假（部分欧系车企）","interview":"网申+测评 → HR视频初面 → 业务1v1面(活动/传播案例) → 总监终面（支持线上面试）","acStatus":"1v1无群面提示","urlText":"jobs.porsche.com","urls":["https://jobs.porsche.com"],"defaultStatus":"未投递","priority":false},{"id":"filtered-178","source":"已筛选","rank":178,"name":"BMW 宝马 (上海)","category":"科技生活","categoryGroup":"科技生活","roles":"品牌传播 / 活动执行 / 社媒运营","salaryMin":12,"salaryMax":16,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"德企福利标杆，年轻化与时尚跨界多","schedule":"双休（德企/北欧车企，WLB很好）","annualLeave":"15天起步带薪年假 + 福利假","holidayOvertime":"法定节假日 + 暑期/年底福利休假（部分欧系车企）","interview":"网申+测评 → HR视频初面 → 业务1v1面(活动/传播案例) → 总监终面（支持线上面试）","acStatus":"1v1无群面提示","urlText":"www.bmwgroup.jobs","urls":["https://www.bmwgroup.jobs"],"defaultStatus":"未投递","priority":false},{"id":"filtered-179","source":"已筛选","rank":179,"name":"Mercedes-Benz 梅赛德斯-奔驰","category":"科技生活","categoryGroup":"科技生活","roles":"市场传播 / 数字营销 / PR专员","salaryMin":12,"salaryMax":16,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"与国际时装周深度绑定，经历契合度高","schedule":"双休（德企/北欧车企，WLB很好）","annualLeave":"15天起步带薪年假 + 福利假","holidayOvertime":"法定节假日 + 暑期/年底福利休假（部分欧系车企）","interview":"网申+测评 → HR视频初面 → 业务1v1面(活动/传播案例) → 总监终面（支持线上面试）","acStatus":"1v1无群面提示","urlText":"group.mercedes-benz.com/careers","urls":["https://group.mercedes-benz.com/careers"],"defaultStatus":"未投递","priority":false},{"id":"filtered-180","source":"已筛选","rank":180,"name":"Audi 奥迪 (上海)","category":"科技生活","categoryGroup":"科技生活","roles":"品牌营销 / 社媒内容 / 活动策划","salaryMin":12,"salaryMax":15,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"德系豪华车企，上海市场部规范","schedule":"双休（德企/北欧车企，WLB很好）","annualLeave":"15天起步带薪年假 + 福利假","holidayOvertime":"法定节假日 + 暑期/年底福利休假（部分欧系车企）","interview":"网申+测评 → HR视频初面 → 业务1v1面(活动/传播案例) → 总监终面（支持线上面试）","acStatus":"1v1无群面提示","urlText":"www.audi.com/en/careers","urls":["https://www.audi.com/en/careers"],"defaultStatus":"未投递","priority":false},{"id":"filtered-181","source":"已筛选","rank":181,"name":"Volvo 沃尔沃 (上海亚太总部)","category":"科技生活","categoryGroup":"科技生活","roles":"品牌传播 / 数字营销 / 管培生","salaryMin":12,"salaryMax":16,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"北欧安全美学，WLB极佳且女性友好","schedule":"双休（德企/北欧车企，WLB很好）","annualLeave":"15天起步带薪年假 + 福利假","holidayOvertime":"法定节假日 + 暑期/年底福利休假（部分欧系车企）","interview":"网申+测评 → HR视频初面 → 业务1v1面(活动/传播案例) → 总监终面（支持线上面试）","acStatus":"1v1无群面提示","urlText":"www.volvocars.com/careers","urls":["https://www.volvocars.com/careers"],"defaultStatus":"未投递","priority":false},{"id":"filtered-182","source":"已筛选","rank":182,"name":"Jaguar Land Rover 捷豹路虎","category":"科技生活","categoryGroup":"科技生活","roles":"品牌传播 / PR / 市场专员","salaryMin":12,"salaryMax":15,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"英伦豪华调性，上海总部资源集中","schedule":"双休（德企/北欧车企，WLB很好）","annualLeave":"15天起步带薪年假 + 福利假","holidayOvertime":"法定节假日 + 暑期/年底福利休假（部分欧系车企）","interview":"网申+测评 → HR视频初面 → 业务1v1面(活动/传播案例) → 总监终面（支持线上面试）","acStatus":"1v1无群面提示","urlText":"www.jaguarlandrovercareers.com","urls":["https://www.jaguarlandrovercareers.com"],"defaultStatus":"未投递","priority":false},{"id":"filtered-183","source":"已筛选","rank":183,"name":"Mini (宝马旗下年轻潮流品牌)","category":"科技生活","categoryGroup":"科技生活","roles":"社媒内容 / 跨界活动 / 品牌运营","salaryMin":12,"salaryMax":15,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"极度注重小红书年轻女生圈层营销","schedule":"双休（德企/北欧车企，WLB很好）","annualLeave":"15天起步带薪年假 + 福利假","holidayOvertime":"法定节假日 + 暑期/年底福利休假（部分欧系车企）","interview":"网申+测评 → HR视频初面 → 业务1v1面(活动/传播案例) → 总监终面（支持线上面试）","acStatus":"1v1无群面提示","urlText":"www.bmwgroup.jobs","urls":["https://www.bmwgroup.jobs"],"defaultStatus":"未投递","priority":false},{"id":"filtered-184","source":"已筛选","rank":184,"name":"Amazon 亚马逊 (上海品牌/广告)","category":"科技生活","categoryGroup":"科技生活","roles":"品牌广告策划 / 营销支持 / 管培生","salaryMin":14,"salaryMax":20,"salaryRange":"15k–20k+","hukou":"符合稳落户","bonus":"英语加分","reason":"全球电商巨头，高薪且履历含金量高","schedule":"双休（弹性/混合办公，神仙WLB）","annualLeave":"15–20天带薪年假 + 全薪病假","holidayOvertime":"法定节假日 + 年底圣诞/新年连休假（部分如微软/谷歌/Adobe）","interview":"网申+在线测评 → HR初面(英文沟通) → 2~3轮业务面(重逻辑与案例复盘) → 终面（全程线上友好）","acStatus":"未提及AC","urlText":"www.amazon.jobs","urls":["https://www.amazon.jobs"],"defaultStatus":"未投递","priority":false},{"id":"filtered-185","source":"已筛选","rank":185,"name":"eBay 易贝 (上海研发/业务)","category":"科技生活","categoryGroup":"科技生活","roles":"跨境营销支持 / 品牌内容 / 运营","salaryMin":13,"salaryMax":18,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"著名不卷外企，养老级别WLB","schedule":"双休（弹性/混合办公，神仙WLB）","annualLeave":"15–20天带薪年假 + 全薪病假","holidayOvertime":"法定节假日 + 年底圣诞/新年连休假（部分如微软/谷歌/Adobe）","interview":"网申+在线测评 → HR初面(英文沟通) → 2~3轮业务面(重逻辑与案例复盘) → 终面（全程线上友好）","acStatus":"未提及AC","urlText":"jobs.ebayinc.com","urls":["https://jobs.ebayinc.com"],"defaultStatus":"未投递","priority":false},{"id":"filtered-186","source":"已筛选","rank":186,"name":"PayPal 贝宝 (上海)","category":"科技生活","categoryGroup":"科技生活","roles":"品牌市场 / 内容营销 / 通信专员","salaryMin":13,"salaryMax":18,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"美系支付巨头，福利与办公环境顶级","schedule":"双休（弹性/混合办公，神仙WLB）","annualLeave":"15–20天带薪年假 + 全薪病假","holidayOvertime":"法定节假日 + 年底圣诞/新年连休假（部分如微软/谷歌/Adobe）","interview":"网申+在线测评 → HR初面(英文沟通) → 2~3轮业务面(重逻辑与案例复盘) → 终面（全程线上友好）","acStatus":"未提及AC","urlText":"careers.pypl.com","urls":["https://careers.pypl.com"],"defaultStatus":"未投递","priority":false},{"id":"filtered-187","source":"已筛选","rank":187,"name":"Nike 旗下 RTFKT / Jordan 品牌线","category":"时尚运动","categoryGroup":"时尚运动","roles":"潮流营销 / 社媒传播 / 社区运营","salaryMin":13,"salaryMax":17,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"潮流文化天花板，适合创意设计背景","schedule":"双休（混合办公，部分团队周一至周四坐班）","annualLeave":"15–20天带薪年假 + 病假","holidayOvertime":"法定节假日 + 部分圣诞/新年福利假，大促/活动期偶有弹性","interview":"网申 → HR视频初面(看品牌热爱度+英文) → 业务面试(考社媒案例/活动策划) → 总监终面（支持线上）","acStatus":"未提及AC","urlText":"jobs.nike.com","urls":["https://jobs.nike.com"],"defaultStatus":"未投递","priority":true},{"id":"filtered-190","source":"已筛选","rank":190,"name":"Salomon 萨洛蒙 (亚玛芬旗下)","category":"时尚运动","categoryGroup":"时尚运动","roles":"潮流营销 / 社媒内容 / 社区活动","salaryMin":12,"salaryMax":15,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"小红书户外穿搭顶流，上升期红利大","schedule":"双休（办公室岗位）","annualLeave":"12–15天带薪年假 + 病假","holidayOvertime":"法定节假日，户外/品牌活动偶有周末支持可调休","interview":"网申 → HR视频初面(看品牌热爱度+英文) → 业务面试(考社媒案例/活动策划) → 总监终面（支持线上）","acStatus":"未提及AC","urlText":"www.amersports.com/careers","urls":["https://www.amersports.com/careers"],"defaultStatus":"未投递","priority":false},{"id":"filtered-191","source":"已筛选","rank":191,"name":"Arc'teryx 始祖鸟 (亚玛芬旗下)","category":"时尚运动","categoryGroup":"时尚运动","roles":"品牌活动 / PR / 会员体验专员","salaryMin":12,"salaryMax":16,"salaryRange":"12k–15k+","hukou":"符合稳落户","bonus":"英语加分","reason":"高端户外顶流，上海旗舰活动资源强","schedule":"双休（办公室岗位）","annualLeave":"12–15天带薪年假 + 病假","holidayOvertime":"法定节假日，户外/品牌活动偶有周末支持可调休","interview":"网申 → HR视频初面(看品牌热爱度+英文) → 业务面试(考社媒案例/活动策划) → 总监终面（支持线上）","acStatus":"未提及AC","urlText":"www.amersports.com/careers","urls":["https://www.amersports.com/careers"],"defaultStatus":"未投递","priority":false},{"id":"supp-1","source":"公司补充","rank":1,"name":"硕腾 Zoetis（宠物健康/动保全球龙头）","category":"宠物健康","categoryGroup":"宠物","roles":"市场专员 / 宠物事业部传播专员","salaryMin":13,"salaryMax":18,"salaryRange":"12k-18k","hukou":"符合稳落户","bonus":"英语/爱宠加分","reason":"原辉瑞动保分拆，上海总部稳定，美企WLB极佳，养猫人聊产品超加分","schedule":"双休（弹性/混合办公）","annualLeave":"15天起步带薪年假 + 12天全薪病假","holidayOvertime":"法定节假日 + 福利假，几乎不加班","interview":"网申 → HR视频初面 → 业务1v1面(考产品/活动策划) → 总监终面（可线上，非AC）","acStatus":"不含AC","urlText":"careers.zoetis.com","urls":["https://careers.zoetis.com"],"defaultStatus":"未投递","priority":true},{"id":"supp-2","source":"公司补充","rank":2,"name":"玛氏宠物营养 Mars Petcare（皇家/伟嘉/美士）","category":"宠物食品","categoryGroup":"宠物","roles":"品牌专员 / 社媒内容运营专员（非MT岗）","salaryMin":13,"salaryMax":19,"salaryRange":"12k-18k","hukou":"符合稳落户","bonus":"英语/爱宠加分","reason":"上海总部规模大、宠物友好办公室（可带宠），避开MT直投专员岗免AC","schedule":"双休（混合办公，极佳WLB）","annualLeave":"15天起步带薪年假 + 全薪病假","holidayOvertime":"法定节假日 + 圣诞福利，极少无效加班","interview":"网申 → HR初面 → 业务1v1面(深挖社媒/养宠洞察) → 总监终面（直投专员无群面）","acStatus":"不含AC","urlText":"careers.mars.com","urls":["https://careers.mars.com"],"defaultStatus":"未投递","priority":true},{"id":"supp-3","source":"公司补充","rank":3,"name":"雀巢普瑞纳 Nestlé Purina（冠能/珍致/喜跃）","category":"宠物食品","categoryGroup":"宠物","roles":"Digital/Social Specialist / 电商内容专员","salaryMin":12,"salaryMax":17,"salaryRange":"12k-18k","hukou":"符合稳落户","bonus":"英语/爱宠加分","reason":"瑞士快消巨头上海大本营，专员岗注重社媒种草与小红书真实体感","schedule":"双休（混合办公）","annualLeave":"15天左右带薪年假 + 全薪病假","holidayOvertime":"法定节假日正常休，注重工作生活平衡","interview":"网申 → HR电话/视频初面 → 业务1v1面 → 部门经理终面（专员岗多为1v1可线上）","acStatus":"1v1无群面提示","urlText":"nestle.com.cn/jobs","urls":["https://nestle.com.cn/jobs"],"defaultStatus":"未投递","priority":true},{"id":"supp-4","source":"公司补充","rank":4,"name":"礼蓝动保 Elanco（拜耳动保整合/爱沃克）","category":"宠物健康","categoryGroup":"宠物","roles":"市场传播专员 / 电商市场专员","salaryMin":12,"salaryMax":17,"salaryRange":"12k-18k","hukou":"符合稳落户","bonus":"英语加分","reason":"外企动保第一梯队，上海有独立宠物事业部，节奏稳、福利规范","schedule":"双休（弹性办公）","annualLeave":"15天带薪年假 + 全薪病假","holidayOvertime":"法定节假日正常休，极少加班","interview":"网申 → HR初面 → 业务主管1v1面 → 总监终面（全程支持线上）","acStatus":"1v1无群面提示","urlText":"careers.elanco.com","urls":["https://careers.elanco.com"],"defaultStatus":"未投递","priority":true},{"id":"supp-5","source":"公司补充","rank":5,"name":"诗华动保 Ceva（法国动保/费利威猫咪安抚）","category":"宠物健康","categoryGroup":"宠物","roles":"Marketing Specialist / 品牌推广专员","salaryMin":12,"salaryMax":16,"salaryRange":"12k-18k","hukou":"符合稳落户","bonus":"英语/法语加分","reason":"法国外企，旗下费利威(Feliway)在小红书养猫圈知名度很高，适合做社媒","schedule":"双休（法企氛围轻松）","annualLeave":"12–15天带薪年假 + 病假","holidayOvertime":"法定节假日正常休，不提倡加班","interview":"网申 → HR初面 → 业务主管1v1面 → 总监终面（无群面，可线上）","acStatus":"不含AC","urlText":"ceva.com/Careers","urls":["https://ceva.com/Careers"],"defaultStatus":"未投递","priority":false},{"id":"supp-6","source":"公司补充","rank":6,"name":"维克 Virbac（法国专业宠物健康/牙科护肤）","category":"宠物健康","categoryGroup":"宠物","roles":"数字营销专员 / 品牌执行 Executive","salaryMin":12,"salaryMax":16,"salaryRange":"12k-18k","hukou":"建议确认起薪","bonus":"英语加分","reason":"法国知名宠医品牌，上海有中国区办公室，团队精简WLB好","schedule":"双休","annualLeave":"12–15天带薪年假 + 病假","holidayOvertime":"法定节假日正常休，加班很少","interview":"网申 → HR初面 → 业务1v1面 → 总经理终面（轻量级1v1可线上）","acStatus":"1v1无群面提示","urlText":"virbac.com","urls":["https://virbac.com"],"defaultStatus":"未投递","priority":false},{"id":"supp-7","source":"公司补充","rank":7,"name":"希尔思 Hill's（高露洁棕榄旗下处方粮）","category":"宠物食品","categoryGroup":"宠物","roles":"市场专员 / 品牌活动 Coordinator","salaryMin":12,"salaryMax":17,"salaryRange":"12k-18k","hukou":"符合稳落户","bonus":"英语加分","reason":"背靠高露洁美企体系，上海办公室福利与规章极其正规","schedule":"双休（美企规范WLB）","annualLeave":"15天带薪年假 + 全薪病假","holidayOvertime":"法定节假日正常休，很少加班","interview":"网申 → HR初面 → 业务1v1面 → 总监终面（可线上）","acStatus":"1v1无群面提示","urlText":"jobs.colgate.com","urls":["https://jobs.colgate.com"],"defaultStatus":"未投递","priority":false},{"id":"supp-8","source":"公司补充","rank":8,"name":"爱德氏 IDEXX（宠物诊断科技全球龙头）","category":"宠物健康","categoryGroup":"宠物","roles":"市场专员 / 活动策划 Executive","salaryMin":12,"salaryMax":17,"salaryRange":"12k-18k","hukou":"符合稳落户","bonus":"英语加分","reason":"美企宠物医疗龙头，上海团队稳定、薪资福利扎实且节奏温和","schedule":"双休（弹性办公）","annualLeave":"15天带薪年假 + 带薪病假","holidayOvertime":"法定节假日正常休，WLB优良","interview":"网申 → HR视频初面 → 业务1v1面 → 经理终面（无AC，可线上）","acStatus":"不含AC","urlText":"careers.idexx.com","urls":["https://careers.idexx.com"],"defaultStatus":"未投递","priority":false},{"id":"supp-9","source":"公司补充","rank":9,"name":"法米娜 Farmina / 爱肯拿 Champion（高端宠粮）","category":"宠物食品","categoryGroup":"宠物","roles":"社媒运营专员 / 品牌PR Executive","salaryMin":12,"salaryMax":16,"salaryRange":"12k-18k","hukou":"建议确认起薪","bonus":"英语/爱宠加分","reason":"高端进口宠粮在上海均设代理或分公司，极度看重小红书种草与养宠经验","schedule":"双休","annualLeave":"10–15天带薪年假","holidayOvertime":"法定节假日正常休，大促偶有调休","interview":"网申 → HR初面 → 业务1v1面(考小红书案例) → 总监终面（可线上）","acStatus":"1v1无群面提示","urlText":"farmina.com / championpetfoods.com","urls":["https://www.farmina.com","https://www.championpetfoods.com/careers"],"defaultStatus":"未投递","priority":false},{"id":"supp-10","source":"公司补充","rank":10,"name":"高露洁棕榄 Colgate-Palmolive（个护+宠物双线）","category":"宠物/个护","categoryGroup":"宠物","roles":"Brand Executive / 社媒运营专员","salaryMin":12,"salaryMax":18,"salaryRange":"12k-18k","hukou":"符合稳落户","bonus":"英语加分","reason":"老牌美系快消神仙WLB代表，上海总部稳定，个护与希尔思宠物线兼具","schedule":"双休（混合办公，不内卷）","annualLeave":"15天起步带薪年假 + 全薪病假","holidayOvertime":"法定节假日正常休，福利规范","interview":"网申 → HR初面 → 业务主管1v1面 → 总监终面（专员岗多为1v1可线上）","acStatus":"1v1无群面提示","urlText":"jobs.colgate.com","urls":["https://jobs.colgate.com"],"defaultStatus":"未投递","priority":false},{"id":"supp-11","source":"公司补充","rank":11,"name":"皮尔法伯 Pierre Fabre（雅漾/馥绿德雅）","category":"美妆护肤","categoryGroup":"美妆个护","roles":"Brand Executive / 社媒PR专员","salaryMin":12,"salaryMax":17,"salaryRange":"12k-18k","hukou":"符合稳落户","bonus":"英语/法语加分","reason":"法国药妆巨头，上海中国区总部非常稳定，WLB比一线网红美妆好很多","schedule":"双休（典型法企节奏）","annualLeave":"15天左右带薪年假 + 全薪病假","holidayOvertime":"法定节假日正常休，很少加班","interview":"网申 → HR视频初面 → 业务1v1面 → 总监终面（1v1友好，可线上）","acStatus":"1v1无群面提示","urlText":"pierre-fabre.com/en/careers","urls":["https://pierre-fabre.com/en/careers"],"defaultStatus":"未投递","priority":false},{"id":"supp-12","source":"公司补充","rank":12,"name":"拜尔斯道夫 Beiersdorf（妮维雅/优色林/莱珀妮）","category":"美妆护肤","categoryGroup":"美妆个护","roles":"Social Media Executive / 品牌专员","salaryMin":13,"salaryMax":18,"salaryRange":"12k-18k","hukou":"符合稳落户","bonus":"英语/德语加分","reason":"德企护肤大厂，旗下La Prairie贵妇线+妮维雅大众线，上海总部WLB极佳","schedule":"双休（德企严谨准点下班）","annualLeave":"15天起步带薪年假 + 全薪病假","holidayOvertime":"法定节假日 + 圣诞福利假","interview":"网申 → HR初面 → 业务1v1面(看网感与逻辑) → 总监终面（支持线上）","acStatus":"1v1无群面提示","urlText":"beiersdorf.com/career","urls":["https://beiersdorf.com/career"],"defaultStatus":"未投递","priority":true},{"id":"supp-13","source":"公司补充","rank":13,"name":"娇韵诗 Clarins（法系高端护肤）","category":"美妆护肤","categoryGroup":"美妆个护","roles":"PR Executive / 社媒内容专员","salaryMin":12,"salaryMax":17,"salaryRange":"12k-18k","hukou":"符合稳落户","bonus":"英语/法语加分","reason":"上海静安/市中心办公，法企优雅氛围好，你的时装周与社媒经历很对口","schedule":"双休（法企氛围好）","annualLeave":"12–15天带薪年假 + 福利假","holidayOvertime":"法定节假日正常休，大促偶有弹性","interview":"网申 → HR视频初面 → 业务1v1面 → 总监终面（无AC，可线上）","acStatus":"不含AC","urlText":"groupeclarins.com/en/careers","urls":["https://groupeclarins.com/en/careers"],"defaultStatus":"未投递","priority":true},{"id":"supp-14","source":"公司补充","rank":14,"name":"欧舒丹 L'Occitane（法系个护/艾丽美）","category":"美妆个护","categoryGroup":"美妆个护","roles":"Digital Marketing Specialist / 社媒专员","salaryMin":12,"salaryMax":17,"salaryRange":"12k-18k","hukou":"符合稳落户","bonus":"英语/法语加分","reason":"上海中国区总部调性治愈清新，团队年轻好相处，对小红书种草需求大","schedule":"双休","annualLeave":"12–15天带薪年假 + 内购福利","holidayOvertime":"法定节假日正常休，WLB较好","interview":"网申 → HR初面 → 业务1v1面(看品牌审美) → 总监终面（可线上）","acStatus":"1v1无群面提示","urlText":"group.loccitane.com/careers","urls":["https://group.loccitane.com/careers"],"defaultStatus":"未投递","priority":false},{"id":"supp-15","source":"公司补充","rank":15,"name":"普伊格 Puig（祖玛珑/Byredo/Penhaligon's/夏洛特蒂尔伯里）","category":"美妆香氛","categoryGroup":"美妆个护","roles":"PR / Social Executive / 品牌助理","salaryMin":12,"salaryMax":18,"salaryRange":"12k-18k","hukou":"符合稳落户","bonus":"西语超大加分！","reason":"西班牙美妆时尚巨头！你本科西班牙语+时装周背景投这家是绝配","schedule":"双休（西班牙外企）","annualLeave":"12–15天带薪年假 + 病假","holidayOvertime":"法定节假日正常休，活动期可调休","interview":"网申 → HR视频初面(西语/英语亮点) → 业务1v1面 → 总监终面（无AC，可线上）","acStatus":"不含AC","urlText":"puig.com/en/talent","urls":["https://puig.com/en/talent"],"defaultStatus":"未投递","priority":true},{"id":"supp-16","source":"公司补充","rank":16,"name":"科蒂 Coty（古驰美妆/巴宝莉美妆/Philosophy）","category":"美妆香氛","categoryGroup":"美妆个护","roles":"Brand Executive / 社媒与达人专员","salaryMin":12,"salaryMax":17,"salaryRange":"12k-18k","hukou":"符合稳落户","bonus":"英语加分","reason":"上海有完整美妆/香氛市场部，审美在线、注重达人种草和PR活动","schedule":"双休","annualLeave":"12–15天带薪年假","holidayOvertime":"法定节假日正常休，大促偶有弹性","interview":"网申 → HR初面 → 业务1v1面 → 总监终面（多为1v1可线上）","acStatus":"1v1无群面提示","urlText":"careers.coty.com","urls":["https://careers.coty.com"],"defaultStatus":"未投递","priority":false},{"id":"supp-17","source":"公司补充","rank":17,"name":"高丝 Kose（雪肌精/黛珂）","category":"美妆护肤","categoryGroup":"美妆个护","roles":"品牌推广专员 / 社媒运营专员","salaryMin":12,"salaryMax":16,"salaryRange":"12k-18k","hukou":"建议确认起薪","bonus":"英语/日语加分","reason":"日系护肤大厂上海总部非常稳定，规范不折腾，WLB在美妆圈口碑很好","schedule":"双休","annualLeave":"12–15天带薪年假 + 福利假","holidayOvertime":"法定节假日正常休，较少加班","interview":"网申 → HR初面 → 业务1v1面 → 总监终面（1v1温和聊天，可线上）","acStatus":"1v1无群面提示","urlText":"kose.com.cn","urls":["https://kose.com.cn"],"defaultStatus":"未投递","priority":false},{"id":"supp-18","source":"公司补充","rank":18,"name":"资生堂 Shiseido（CPB/NARS/IPSA/怡丽丝尔）","category":"美妆护肤","categoryGroup":"美妆个护","roles":"品牌传播专员 / 社媒内容 Executive","salaryMin":12,"salaryMax":18,"salaryRange":"12k-18k","hukou":"符合稳落户","bonus":"英语加分","reason":"上海大本营岗位多、体系成熟，避开管培生直投专员岗无需群面","schedule":"双休","annualLeave":"12–15天带薪年假 + 内购福利","holidayOvertime":"法定节假日正常休，大促期偶有加班","interview":"网申 → HR初面 → 业务1v1面 → 部门总监终面（专员岗多为1v1）","acStatus":"不含AC","urlText":"corp.shiseido.com/en/careers","urls":["https://corp.shiseido.com/en/careers"],"defaultStatus":"未投递","priority":false},{"id":"supp-19","source":"公司补充","rank":19,"name":"花王 Kao（珂润/芙丽芳丝/碧柔）","category":"美妆个护","categoryGroup":"美妆个护","roles":"市场专员 / 电商内容运营专员","salaryMin":12,"salaryMax":16,"salaryRange":"12k-18k","hukou":"建议确认起薪","bonus":"英语加分","reason":"老牌日系快消外企，上海团队准点下班文化浓厚，极其稳定","schedule":"双休（准点下班率高）","annualLeave":"12–15天带薪年假 + 病假","holidayOvertime":"法定节假日正常休，WLB极佳","interview":"网申 → HR初面 → 业务1v1面 → 总监终面（可线上，无AC）","acStatus":"不含AC","urlText":"kao.com/cn/careers","urls":["https://kao.com/cn/careers"],"defaultStatus":"未投递","priority":false},{"id":"supp-20","source":"公司补充","rank":20,"name":"宝丽 Pola Orbis（POLA/奥蜜思）","category":"美妆护肤","categoryGroup":"美妆个护","roles":"品牌PR专员 / 社媒运营专员","salaryMin":12,"salaryMax":17,"salaryRange":"12k-18k","hukou":"建议确认起薪","bonus":"英语加分","reason":"日本贵妇护肤品牌上海分公司，办公环境优雅、节奏温和不内卷","schedule":"双休","annualLeave":"12–15天带薪年假","holidayOvertime":"法定节假日正常休，几乎不加班","interview":"网申 → HR初面 → 业务1v1面 → 总监终面（1v1友好可线上）","acStatus":"1v1无群面提示","urlText":"pola.com.cn","urls":["https://pola.com.cn"],"defaultStatus":"未投递","priority":false},{"id":"supp-21","source":"公司补充","rank":21,"name":"奇华顿 Givaudan / 芬美意 dsm-firmenich（香精巨头）","category":"美妆香氛供应链","categoryGroup":"美妆个护","roles":"市场洞察专员 / 品牌传播 Coordinator","salaryMin":13,"salaryMax":18,"salaryRange":"12k-18k","hukou":"符合稳落户","bonus":"英语加分","reason":"美妆香水界顶级幕后瑞士外企！上海亚太总部极度神仙WLB、薪资高","schedule":"双休（外企天花板WLB）","annualLeave":"15–20天带薪年假 + 全薪病假","holidayOvertime":"法定节假日 + 圣诞福利假，几乎不加班","interview":"网申 → HR视频初面 → 业务1v1面 → 总监终面（全程可线上）","acStatus":"1v1无群面提示","urlText":"givaudan.com / dsm-firmenich.com","urls":["https://www.givaudan.com/careers","https://www.dsm-firmenich.com/careers"],"defaultStatus":"未投递","priority":true},{"id":"supp-22","source":"公司补充","rank":22,"name":"汉高 Henkel（施华蔻/沙宣个护/消费品）","category":"美妆个护","categoryGroup":"美妆个护","roles":"Brand Executive / 社媒内容专员","salaryMin":12,"salaryMax":17,"salaryRange":"12k-18k","hukou":"符合稳落户","bonus":"英语加分","reason":"德企老牌消费品巨头，上海总部规模大，WLB友好且专员岗机会多","schedule":"双休（混合办公，德企规范）","annualLeave":"15天起步带薪年假 + 全薪病假","holidayOvertime":"法定节假日正常休，福利健全","interview":"网申 → HR初面 → 业务主管1v1面 → 总监终面（专员岗1v1可线上）","acStatus":"1v1无群面提示","urlText":"henkel.com/careers","urls":["https://henkel.com/careers"],"defaultStatus":"未投递","priority":false}];
+
+const STORAGE_KEY = "sh2027_job_hub_state_v1";
+const META_KEY = "sh2027_job_hub_meta_v1";
+
+const STATUSES = ["未投递", "已收藏", "已投递", "测评中", "面试中", "终面", "拿Offer", "已挂"];
+const STATUS_LABELS = {
+  "未投递": "未投递",
+  "已收藏": "已收藏",
+  "已投递": "已投递",
+  "测评中": "测评中",
+  "面试中": "面试中",
+  "终面": "终面",
+  "拿Offer": "拿 Offer",
+  "已挂": "已挂"
+};
+const STATUS_COLORS = {
+  "未投递": "#dcd8d2",
+  "已收藏": "#e5be73",
+  "已投递": "#638db7",
+  "测评中": "#907fb0",
+  "面试中": "#c88d4b",
+  "终面": "#cf7440",
+  "拿Offer": "#4f7c71",
+  "已挂": "#c3a0a0"
+};
+const STATUS_ORDER = {
+  "拿Offer": 0,
+  "终面": 1,
+  "面试中": 2,
+  "测评中": 3,
+  "已投递": 4,
+  "已收藏": 5,
+  "未投递": 6,
+  "已挂": 7
+};
+
+const APPLIED_SET = new Set(["已投递", "测评中", "面试中", "终面", "拿Offer"]);
+const INTERVIEW_SET = new Set(["面试中", "终面"]);
+const CHECK_ITEMS = [
+  { key: "applied", label: "网申" },
+  { key: "test", label: "测评" },
+  { key: "hr", label: "HR面" },
+  { key: "biz", label: "业务面" },
+  { key: "final", label: "终面" }
+];
+const CATEGORY_GROUPS = ["全部", "宠物", "美妆个护", "时尚运动", "时尚奢品", "快消生活", "科技生活"];
+
+const AC_LABEL_MAP = {
+  "不含AC": "非AC/无群面",
+  "1v1无群面提示": "1v1为主",
+  "未提及AC": "AC待确认",
+  "含AC": "含AC/群面"
+};
+const AC_CYCLE = ["不含AC", "1v1无群面提示", "未提及AC", "含AC"];
+
+let userState = loadJSON(STORAGE_KEY, {});
+let metaState = loadJSON(META_KEY, { lastCheckInDate: "", checkInDays: 0, lastSavedAt: "" });
+let currentView = "card";
+let activeCategory = "全部";
+let quickStatusMode = "";
+let activeModalId = null;
+let toastTimer = null;
+
+function loadJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function saveState(touchCheckIn = true) {
+  const now = new Date();
+  const timeStr = now.toLocaleString("zh-CN", { hour12: false });
+  metaState.lastSavedAt = timeStr;
+  if (touchCheckIn) {
+    const today = todayISO();
+    if (metaState.lastCheckInDate !== today) {
+      const yest = new Date(now.getTime() - 86400000);
+      const yestStr = yest.toISOString().slice(0, 10);
+      metaState.checkInDays = (metaState.lastCheckInDate === yestStr)
+        ? (metaState.checkInDays || 0) + 1
+        : 1;
+      metaState.lastCheckInDate = today;
+    }
+  }
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(userState));
+    localStorage.setItem(META_KEY, JSON.stringify(metaState));
+  } catch (e) {
+    showToast("本地存储空间不足，请先备份 JSON");
+  }
+  updateMetaUI();
+}
+
+function todayISO() {
+  const d = new Date();
+  const pad = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+function getRecord(company) {
+  const saved = userState[company.id] || {};
+  return {
+    status: saved.status || company.defaultStatus || "未投递",
+    starred: !!saved.starred,
+    memo: saved.memo || "",
+    checks: saved.checks || {},
+    acOverride: saved.acOverride || company.acStatus,
+    applyDate: saved.applyDate || "",
+    nextDate: saved.nextDate || "",
+    updatedAt: saved.updatedAt || ""
+  };
+}
+
+function updateRecord(id, patch, silentToast = false) {
+  const company = COMPANIES_DATA.find(c => c.id === id);
+  if (!company) return;
+  const cur = getRecord(company);
+  const next = {
+    ...cur,
+    ...patch,
+    checks: patch.checks ? { ...cur.checks, ...patch.checks } : cur.checks,
+    updatedAt: new Date().toLocaleString("zh-CN", { hour12: false })
+  };
+  userState[id] = next;
+  saveState(true);
+  if (!silentToast) showToast("已自动保存");
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+}
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function splitName(fullName) {
+  const m = fullName.match(/^(.+?)\s*[（(](.+)[）)]\s*$/);
+  if (m) return { main: m[1].trim(), sub: m[2].trim() };
+  return { main: fullName, sub: "" };
+}
+
+function getCategoryClass(group) {
+  if (group === "宠物") return "cat-pet";
+  if (group === "美妆个护") return "cat-beauty";
+  if (group === "时尚运动") return "cat-sport";
+  if (group === "时尚奢品") return "cat-luxury";
+  if (group === "快消生活") return "cat-fmcg";
+  if (group === "科技生活") return "cat-tech";
+  return "";
+}
+
+function parseLeaveMax(text) {
+  const nums = (text.match(/\d+/g) || []).map(Number).filter(n => n >= 5 && n <= 35);
+  return nums.length ? Math.max(...nums) : 0;
+}
+
+function matchesWlb(company, filterVal) {
+  if (!filterVal) return true;
+  const leave = company.annualLeave || "";
+  const sched = company.schedule || "";
+  const ot = company.holidayOvertime || "";
+  const all = `${sched} ${leave} ${ot}`;
+  if (filterVal === "leave-15-20") return /15[–-]20/.test(leave);
+  if (filterVal === "leave-15") return /15天起步|15天左右|15天带薪/.test(leave);
+  if (filterVal === "leave-12-15") return /12[–-]15/.test(leave);
+  if (filterVal === "leave-10-15") return /10[–-]15/.test(leave);
+  if (filterVal === "hybrid") return /弹性|混合/.test(sched);
+  if (filterVal === "low-ot") return /神仙WLB|几乎不加班|极少加班|极少无效加班|准点下班|天花板WLB/.test(all);
+  return true;
+}
+
+function getFilteredCompanies() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const src = document.getElementById("sourceFilter").value;
+  const ac = document.getElementById("acFilter").value;
+  const wlb = document.getElementById("wlbFilter").value;
+  const status = document.getElementById("statusFilter").value;
+  const prioOnly = document.getElementById("priorityOnly").checked;
+  const starOnly = document.getElementById("starOnly").checked;
+  const sort = document.getElementById("sortSelect").value;
+
+  const list = COMPANIES_DATA.filter(c => {
+    const rec = getRecord(c);
+    if (activeCategory !== "全部" && c.categoryGroup !== activeCategory) return false;
+    if (src && c.source !== src) return false;
+    if (ac && rec.acOverride !== ac) return false;
+    if (!matchesWlb(c, wlb)) return false;
+    if (quickStatusMode === "APPLIED_GROUP") {
+      if (!APPLIED_SET.has(rec.status)) return false;
+    } else if (quickStatusMode === "INTERVIEW_GROUP") {
+      if (!INTERVIEW_SET.has(rec.status)) return false;
+    } else if (quickStatusMode && rec.status !== quickStatusMode) {
+      return false;
+    }
+    if (status && rec.status !== status) return false;
+    if (prioOnly && !c.priority) return false;
+    if (starOnly && !rec.starred) return false;
+    if (q) {
+      const hay = [
+        c.name, c.category, c.categoryGroup, c.roles, c.bonus, c.reason,
+        c.schedule, c.annualLeave, c.holidayOvertime, c.interview,
+        c.hukou, c.source, c.urlText, rec.memo, rec.status
+      ].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (sort === "star") {
+    list.sort((a, b) => Number(getRecord(b).starred) - Number(getRecord(a).starred) || Number(b.priority) - Number(a.priority));
+  } else if (sort === "salaryDesc") {
+    list.sort((a, b) => (b.salaryMin - a.salaryMin) || (b.salaryMax - a.salaryMax));
+  } else if (sort === "leaveDesc") {
+    list.sort((a, b) => parseLeaveMax(b.annualLeave) - parseLeaveMax(a.annualLeave) || (b.salaryMin - a.salaryMin));
+  } else if (sort === "status") {
+    list.sort((a, b) => (STATUS_ORDER[getRecord(a).status] ?? 9) - (STATUS_ORDER[getRecord(b).status] ?? 9));
+  }
+  return list;
+}
+
+function updateMetaUI() {
+  const badge = document.getElementById("streakBadge");
+  if (metaState.lastCheckInDate === todayISO()) {
+    badge.textContent = `✿ 今日已打卡 · 连续 ${metaState.checkInDays || 1} 天`;
+  } else if (metaState.checkInDays) {
+    badge.textContent = `上次打卡 ${metaState.lastCheckInDate} · 快来更新进度`;
+  } else {
+    badge.textContent = "今日尚未打卡";
+  }
+  const saved = document.getElementById("lastSavedText");
+  saved.textContent = metaState.lastSavedAt ? `最近保存：${metaState.lastSavedAt}` : "本地自动保存已就绪";
+}
+
+function renderCategoryChips() {
+  const wrap = document.getElementById("categoryChips");
+  const counts = { "全部": COMPANIES_DATA.length };
+  COMPANIES_DATA.forEach(c => {
+    counts[c.categoryGroup] = (counts[c.categoryGroup] || 0) + 1;
+  });
+  wrap.innerHTML = CATEGORY_GROUPS.map(g => `
+    <button class="chip ${activeCategory === g ? "active" : ""}" data-cat="${escapeHtml(g)}">
+      ${escapeHtml(g)} <span style="opacity:.72">${counts[g] || 0}</span>
+    </button>
+  `).join("");
+  wrap.querySelectorAll(".chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeCategory = btn.dataset.cat;
+      renderCategoryChips();
+      renderContent();
+    });
+  });
+}
+
+function renderStats() {
+  const counts = {};
+  STATUSES.forEach(s => counts[s] = 0);
+  let appliedCount = 0;
+  let interviewCount = 0;
+  let offerCount = 0;
+  let starredCount = 0;
+
+  COMPANIES_DATA.forEach(c => {
+    const rec = getRecord(c);
+    counts[rec.status] = (counts[rec.status] || 0) + 1;
+    if (APPLIED_SET.has(rec.status)) appliedCount++;
+    if (INTERVIEW_SET.has(rec.status)) interviewCount++;
+    if (rec.status === "拿Offer") offerCount++;
+    if (rec.starred) starredCount++;
+  });
+
+  const total = COMPANIES_DATA.length;
+  document.getElementById("statTotal").textContent = total;
+  document.getElementById("statTotalSub").textContent = `已筛选 40 · 补充 22 · 星标 ${starredCount}`;
+  document.getElementById("statApplied").textContent = appliedCount;
+  document.getElementById("statAppliedSub").textContent = `投递率 ${total ? Math.round(appliedCount / total * 100) : 0}%（含面试/Offer）`;
+  document.getElementById("statInterview").textContent = interviewCount;
+  document.getElementById("statInterviewSub").textContent = `面试中 ${counts["面试中"]} · 终面 ${counts["终面"]}`;
+  document.getElementById("statOffer").textContent = offerCount;
+  document.getElementById("statOfferSub").textContent = offerCount > 0 ? "太棒了！恭喜拿到 Offer！" : "加油，好消息在路上";
+
+  document.getElementById("progressSummaryText").textContent =
+    `当前投递进度：${appliedCount} / ${total} 家已进入流程（未投递 ${counts["未投递"]} · 已收藏 ${counts["已收藏"]}）`;
+
+  const track = document.getElementById("progressBarTrack");
+  const orderedSegs = ["拿Offer", "终面", "面试中", "测评中", "已投递", "已收藏", "已挂", "未投递"];
+  track.innerHTML = orderedSegs.map(s => {
+    const pct = total ? (counts[s] / total * 100) : 0;
+    if (!pct) return "";
+    return `<div class="progress-seg" style="width:${pct}%;background:${STATUS_COLORS[s]}" title="${STATUS_LABELS[s]}: ${counts[s]} 家"></div>`;
+  }).join("");
+
+  const legend = document.getElementById("legendRow");
+  legend.innerHTML = orderedSegs
+    .filter(s => counts[s] > 0 || ["已投递", "面试中", "拿Offer"].includes(s))
+    .map(s => `
+      <span class="legend-chip" data-legend-status="${s}">
+        <span class="legend-dot" style="background:${STATUS_COLORS[s]}"></span>
+        ${STATUS_LABELS[s]} ${counts[s]}
+      </span>
+    `).join("");
+
+  legend.querySelectorAll(".legend-chip").forEach(el => {
+    el.addEventListener("click", () => {
+      quickStatusMode = "";
+      document.getElementById("statusFilter").value = el.dataset.legendStatus;
+      renderContent();
+    });
+  });
+}
+
+function renderLinks(urls, labelPrefix = "直达官网") {
+  if (!urls || !urls.length) return "";
+  if (urls.length === 1) {
+    return `<a class="link-btn" href="${escapeHtml(urls[0])}" target="_blank" rel="noopener noreferrer">${labelPrefix} ↗</a>`;
+  }
+  return urls.map((u, idx) => {
+    let host = u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
+    return `<a class="link-btn ${idx > 0 ? "secondary" : ""}" href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer">${escapeHtml(host)} ↗</a>`;
+  }).join("");
+}
+
+function renderCardView(list) {
+  return `<div class="card-grid">` + list.map(c => {
+    const rec = getRecord(c);
+    const nm = splitName(c.name);
+    const acCls = rec.acOverride === "不含AC" ? "ac-no" : rec.acOverride === "含AC" ? "ac-yes" : "";
+    const bonusHot = /西语/.test(c.bonus);
+    return `
+      <article class="job-card ${c.priority ? "is-priority" : ""}" data-id="${escapeHtml(c.id)}">
+        <div class="card-top">
+          <div class="badge-list">
+            <span class="badge ${c.source === "已筛选" ? "src-filtered" : "src-supp"}">${escapeHtml(c.source)}</span>
+            <span class="badge ${getCategoryClass(c.categoryGroup)}">${escapeHtml(c.category)}</span>
+            ${c.priority ? `<span class="badge priority">重点</span>` : ""}
+          </div>
+          <div class="card-top-right">
+            <button class="star-btn ${rec.starred ? "starred" : ""}" data-action="star" title="${rec.starred ? "取消星标" : "星标收藏"}">${rec.starred ? "★" : "☆"}</button>
+            <select class="status-select status-${escapeHtml(rec.status)}" data-action="status" aria-label="投递进度">
+              ${STATUSES.map(s => `<option value="${s}" ${rec.status === s ? "selected" : ""}>${STATUS_LABELS[s]}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+
+        <div class="card-title-wrap">
+          <h3>${escapeHtml(nm.main)}</h3>
+          ${nm.sub ? `<div class="brand-sub">${escapeHtml(nm.sub)}</div>` : ""}
+        </div>
+
+        <div class="meta-pills">
+          <span class="meta-pill salary">${c.salaryMin}k–${c.salaryMax}k</span>
+          <span class="meta-pill ${c.hukou === "符合稳落户" ? "ok" : ""}">${escapeHtml(c.hukou)}</span>
+          <span class="meta-pill ${bonusHot ? "bonus-hot" : ""}">${escapeHtml(c.bonus)}</span>
+          <button type="button" class="meta-pill ac-btn ${acCls}" data-action="cycle-ac" title="点击可手动切换 AC 标记">${AC_LABEL_MAP[rec.acOverride] || rec.acOverride} ↻</button>
+          ${rec.nextDate ? `<span class="meta-pill bonus-hot">下次 ${escapeHtml(rec.nextDate)}</span>` : ""}
+        </div>
+
+        <div class="role-line"><strong>推荐岗位：</strong>${escapeHtml(c.roles)}</div>
+
+        <div class="wlb-box">
+          <div class="wlb-row"><strong>制度：</strong>${escapeHtml(c.schedule)}</div>
+          <div class="wlb-row"><strong>年假：</strong>${escapeHtml(c.annualLeave)}</div>
+          <div class="wlb-row"><strong>假日：</strong>${escapeHtml(c.holidayOvertime)}</div>
+        </div>
+
+        <div class="reason-line"><strong>契合点：</strong>${escapeHtml(c.reason)}</div>
+        <div class="interview-line"><strong>面试参考：</strong>${escapeHtml(c.interview)}</div>
+
+        <div class="stage-checks">
+          ${CHECK_ITEMS.map(it => {
+            const checked = !!rec.checks[it.key];
+            return `<label class="stage-check ${checked ? "checked" : ""}">
+              <input type="checkbox" data-action="check" data-check-key="${it.key}" ${checked ? "checked" : ""} />
+              ${it.label}
+            </label>`;
+          }).join("")}
+        </div>
+
+        <textarea class="memo-area" data-action="memo" placeholder="备忘录 / 面试记录（自动保存）：投递岗位、HR联系、面经复盘...">${escapeHtml(rec.memo)}</textarea>
+
+        <div class="card-footer">
+          <div class="footer-links">${renderLinks(c.urls)}</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="saved-hint" data-saved-label>${rec.updatedAt ? "已记录" : ""}</span>
+            <button class="btn sm" data-action="detail">详情 / 日期</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("") + `</div>`;
+}
+
+function renderTableView(list) {
+  return `
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>星标</th>
+            <th>公司与代表品牌</th>
+            <th>来源 / 品类</th>
+            <th>月薪 / 落户</th>
+            <th>WLB / 年假</th>
+            <th>AC 提示</th>
+            <th>投递进度</th>
+            <th>备忘 / 下次日期</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${list.map(c => {
+            const rec = getRecord(c);
+            const nm = splitName(c.name);
+            const acCls = rec.acOverride === "不含AC" ? "ac-no" : rec.acOverride === "含AC" ? "ac-yes" : "";
+            const doneCount = CHECK_ITEMS.filter(it => rec.checks[it.key]).length;
+            return `
+              <tr data-id="${escapeHtml(c.id)}">
+                <td><button class="star-btn ${rec.starred ? "starred" : ""}" data-action="star">${rec.starred ? "★" : "☆"}</button></td>
+                <td style="min-width:190px">
+                  <div style="font-weight:700">${escapeHtml(nm.main)} ${c.priority ? `<span class="badge priority">重点</span>` : ""}</div>
+                  ${nm.sub ? `<div class="brand-sub">${escapeHtml(nm.sub)}</div>` : ""}
+                  <div style="font-size:12px;color:var(--ink-soft);margin-top:3px">${escapeHtml(c.roles)}</div>
+                </td>
+                <td style="white-space:nowrap">
+                  <div><span class="badge ${c.source === "已筛选" ? "src-filtered" : "src-supp"}">${escapeHtml(c.source)}</span></div>
+                  <div style="margin-top:4px"><span class="badge ${getCategoryClass(c.categoryGroup)}">${escapeHtml(c.category)}</span></div>
+                </td>
+                <td style="white-space:nowrap">
+                  <div style="font-weight:700">${c.salaryMin}k–${c.salaryMax}k</div>
+                  <div style="font-size:11.5px;color:${c.hukou === "符合稳落户" ? "var(--sage)" : "var(--ink-muted)"}">${escapeHtml(c.hukou)}</div>
+                  <div style="font-size:11.5px;color:${/西语/.test(c.bonus) ? "var(--rose)" : "var(--ink-muted)"}">${escapeHtml(c.bonus)}</div>
+                </td>
+                <td style="min-width:170px;font-size:12px;color:var(--ink-soft)">
+                  <div><strong>年假：</strong>${escapeHtml(c.annualLeave)}</div>
+                  <div style="margin-top:2px">${escapeHtml(c.schedule)}</div>
+                </td>
+                <td style="white-space:nowrap">
+                  <button type="button" class="meta-pill ac-btn ${acCls}" data-action="cycle-ac">${AC_LABEL_MAP[rec.acOverride] || rec.acOverride} ↻</button>
+                  <div style="font-size:11px;color:var(--ink-muted);margin-top:4px">勾选 ${doneCount}/5</div>
+                </td>
+                <td style="white-space:nowrap">
+                  <select class="status-select status-${escapeHtml(rec.status)}" data-action="status">
+                    ${STATUSES.map(s => `<option value="${s}" ${rec.status === s ? "selected" : ""}>${STATUS_LABELS[s]}</option>`).join("")}
+                  </select>
+                </td>
+                <td style="min-width:170px">
+                  ${rec.nextDate ? `<div style="font-size:11.5px;color:var(--rose);font-weight:600;margin-bottom:2px">下次：${escapeHtml(rec.nextDate)}</div>` : ""}
+                  <div class="tbl-memo-preview" data-action="detail" title="${escapeHtml(rec.memo || "点击添加备忘录")}">
+                    ${escapeHtml(rec.memo || "+ 点击填写备忘/记录")}
+                  </div>
+                </td>
+                <td style="white-space:nowrap">
+                  <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    <a class="link-btn" style="padding:5px 10px" href="${escapeHtml(c.urls[0])}" target="_blank" rel="noopener noreferrer">官网 ↗</a>
+                    <button class="btn sm" data-action="detail">编辑</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderContent() {
+  const list = getFilteredCompanies();
+  const countEl = document.getElementById("resultCount");
+  const modeTip = quickStatusMode === "APPLIED_GROUP" ? "（快捷筛选：已投递）" : quickStatusMode === "INTERVIEW_GROUP" ? "（快捷筛选：面试中）" : "";
+  countEl.textContent = `显示 ${list.length} / ${COMPANIES_DATA.length} 家公司 ${modeTip}`;
+
+  const area = document.getElementById("contentArea");
+  if (!list.length) {
+    area.innerHTML = `<div class="empty-state">
+      <div style="font-size:28px;margin-bottom:8px">◌</div>
+      <div style="font-size:15px;font-weight:600;color:var(--ink)">没有找到符合当前条件的公司</div>
+      <div style="font-size:13px;margin:6px 0 16px">试试清空搜索关键词或重置筛选条件</div>
+      <button class="btn primary" onclick="resetFilters()">重置全部筛选</button>
+    </div>`;
+    return;
+  }
+
+  area.innerHTML = currentView === "card" ? renderCardView(list) : renderTableView(list);
+  bindContentEvents();
+  renderStats();
+}
+
+function bindContentEvents() {
+  const area = document.getElementById("contentArea");
+
+  area.querySelectorAll("[data-action='star']").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.closest("[data-id]").dataset.id;
+      const c = COMPANIES_DATA.find(x => x.id === id);
+      const next = !getRecord(c).starred;
+      updateRecord(id, { starred: next }, true);
+      showToast(next ? "已加入星标收藏" : "已取消星标");
+      renderContent();
+    });
+  });
+
+  area.querySelectorAll("[data-action='status']").forEach(sel => {
+    sel.addEventListener("change", () => {
+      const id = sel.closest("[data-id]").dataset.id;
+      const val = sel.value;
+      const patch = { status: val };
+      const c = COMPANIES_DATA.find(x => x.id === id);
+      const rec = getRecord(c);
+      if (APPLIED_SET.has(val) && !rec.applyDate) {
+        patch.applyDate = todayISO();
+      }
+      if (APPLIED_SET.has(val) && !rec.checks.applied) {
+        patch.checks = { applied: true };
+      }
+      updateRecord(id, patch, true);
+      showToast(`已更新为「${STATUS_LABELS[val]}」`);
+      renderContent();
+    });
+  });
+
+  area.querySelectorAll("[data-action='cycle-ac']").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.closest("[data-id]").dataset.id;
+      const c = COMPANIES_DATA.find(x => x.id === id);
+      const cur = getRecord(c).acOverride;
+      const idx = AC_CYCLE.indexOf(cur);
+      const next = AC_CYCLE[(idx + 1) % AC_CYCLE.length];
+      updateRecord(id, { acOverride: next }, true);
+      showToast(`AC 标记已改为「${AC_LABEL_MAP[next]}」`);
+      renderContent();
+    });
+  });
+
+  area.querySelectorAll("[data-action='check']").forEach(chk => {
+    chk.addEventListener("change", () => {
+      const id = chk.closest("[data-id]").dataset.id;
+      const key = chk.dataset.checkKey;
+      updateRecord(id, { checks: { [key]: chk.checked } }, true);
+      chk.closest(".stage-check").classList.toggle("checked", chk.checked);
+      showToast("流程勾选已自动保存");
+    });
+  });
+
+  let memoTimers = new Map();
+  area.querySelectorAll("[data-action='memo']").forEach(ta => {
+    ta.addEventListener("input", () => {
+      const card = ta.closest("[data-id]");
+      const id = card.dataset.id;
+      const hint = card.querySelector("[data-saved-label]");
+      if (hint) hint.textContent = "保存中...";
+      clearTimeout(memoTimers.get(id));
+      memoTimers.set(id, setTimeout(() => {
+        updateRecord(id, { memo: ta.value }, true);
+        if (hint) hint.textContent = "已保存";
+      }, 320));
+    });
+  });
+
+  area.querySelectorAll("[data-action='detail']").forEach(el => {
+    el.addEventListener("click", () => {
+      const id = el.closest("[data-id]").dataset.id;
+      openModal(id);
+    });
+  });
+}
+
+function openModal(id) {
+  const c = COMPANIES_DATA.find(x => x.id === id);
+  if (!c) return;
+  activeModalId = id;
+  const rec = getRecord(c);
+
+  document.getElementById("modalTitle").textContent = c.name;
+  document.getElementById("modalBadges").innerHTML = `
+    <span class="badge ${c.source === "已筛选" ? "src-filtered" : "src-supp"}">${escapeHtml(c.source)}</span>
+    <span class="badge ${getCategoryClass(c.categoryGroup)}">${escapeHtml(c.category)}</span>
+    ${c.priority ? `<span class="badge priority">重点</span>` : ""}
+    <span class="badge">${c.salaryMin}k–${c.salaryMax}k · ${escapeHtml(c.hukou)}</span>
+  `;
+
+  document.getElementById("modalInfoBlock").innerHTML = `
+    <div><strong>推荐岗位：</strong>${escapeHtml(c.roles)}</div>
+    <div><strong>语言/背景加分：</strong>${escapeHtml(c.bonus)}</div>
+    <div><strong>契合理由：</strong>${escapeHtml(c.reason)}</div>
+    <div><strong>工作制度：</strong>${escapeHtml(c.schedule)}</div>
+    <div><strong>年假参考：</strong>${escapeHtml(c.annualLeave)}</div>
+    <div><strong>节假日与加班：</strong>${escapeHtml(c.holidayOvertime)}</div>
+    <div><strong>面试流程参考：</strong>${escapeHtml(c.interview)}</div>
+  `;
+
+  const statusSel = document.getElementById("modalStatus");
+  statusSel.innerHTML = STATUSES.map(s => `<option value="${s}" ${rec.status === s ? "selected" : ""}>${STATUS_LABELS[s]}</option>`).join("");
+  document.getElementById("modalAcOverride").value = rec.acOverride;
+  document.getElementById("modalApplyDate").value = rec.applyDate;
+  document.getElementById("modalNextDate").value = rec.nextDate;
+  document.getElementById("modalMemo").value = rec.memo;
+
+  document.getElementById("modalChecks").innerHTML = CHECK_ITEMS.map(it => `
+    <label class="stage-check ${rec.checks[it.key] ? "checked" : ""}">
+      <input type="checkbox" data-modal-check="${it.key}" ${rec.checks[it.key] ? "checked" : ""} />
+      ${it.label}
+    </label>
+  `).join("");
+  document.querySelectorAll("[data-modal-check]").forEach(chk => {
+    chk.addEventListener("change", () => {
+      chk.closest(".stage-check").classList.toggle("checked", chk.checked);
+    });
+  });
+
+  document.getElementById("modalLinks").innerHTML = renderLinks(c.urls);
+  const starBtn = document.getElementById("modalStarBtn");
+  starBtn.textContent = rec.starred ? "★ 已星标" : "☆ 星标";
+  starBtn.dataset.starred = rec.starred ? "1" : "0";
+
+  document.getElementById("detailModal").classList.add("open");
+}
+
+function closeModal(save = false) {
+  if (save && activeModalId) {
+    const checks = {};
+    document.querySelectorAll("[data-modal-check]").forEach(chk => {
+      checks[chk.dataset.modalCheck] = chk.checked;
+    });
+    updateRecord(activeModalId, {
+      status: document.getElementById("modalStatus").value,
+      acOverride: document.getElementById("modalAcOverride").value,
+      applyDate: document.getElementById("modalApplyDate").value,
+      nextDate: document.getElementById("modalNextDate").value,
+      memo: document.getElementById("modalMemo").value,
+      starred: document.getElementById("modalStarBtn").dataset.starred === "1",
+      checks
+    }, false);
+    renderContent();
+  }
+  activeModalId = null;
+  document.getElementById("detailModal").classList.remove("open");
+}
+
+function resetFilters() {
+  document.getElementById("searchInput").value = "";
+  document.getElementById("searchClear").style.display = "none";
+  document.getElementById("sourceFilter").value = "";
+  document.getElementById("acFilter").value = "";
+  document.getElementById("wlbFilter").value = "";
+  document.getElementById("statusFilter").value = "";
+  document.getElementById("sortSelect").value = "default";
+  document.getElementById("priorityOnly").checked = false;
+  document.getElementById("starOnly").checked = false;
+  activeCategory = "全部";
+  quickStatusMode = "";
+  renderCategoryChips();
+  renderContent();
+}
+
+function csvCell(v) {
+  const s = String(v ?? "").replace(/\r?\n/g, " ");
+  return `"${s.replace(/"/g, '""')}"`;
+}
+
+function exportCSV() {
+  const headers = [
+    "来源工作表", "序号/排名", "外企名称及代表品牌", "行业品类", "推荐全职岗位",
+    "月薪下限(k)", "月薪上限(k)", "上海落户状态", "语言/背景加分", "工作制度",
+    "年假参考", "节假日与加班", "AC/群面状态", "面试流程参考", "官方网址",
+    "我的投递进度", "是否星标", "流程勾选", "投递日期", "下次面试/测评日期", "备忘录/面试记录", "最后更新时间"
+  ];
+  const rows = [headers.map(csvCell).join(",")];
+  COMPANIES_DATA.forEach(c => {
+    const rec = getRecord(c);
+    const doneSteps = CHECK_ITEMS.filter(it => rec.checks[it.key]).map(it => it.label).join("/");
+    rows.push([
+      c.source, c.rank, c.name, c.category, c.roles,
+      c.salaryMin, c.salaryMax, c.hukou, c.bonus, c.schedule,
+      c.annualLeave, c.holidayOvertime, AC_LABEL_MAP[rec.acOverride] || rec.acOverride, c.interview, c.urls.join(" | "),
+      STATUS_LABELS[rec.status] || rec.status, rec.starred ? "是" : "否", doneSteps,
+      rec.applyDate, rec.nextDate, rec.memo, rec.updatedAt
+    ].map(csvCell).join(","));
+  });
+  const blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `上海外企2027春招投递记录_${todayISO()}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast(`已导出 ${COMPANIES_DATA.length} 家最新 CSV`);
+}
+
+function exportJSON() {
+  const payload = {
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    userState,
+    metaState
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `上海外企2027春招备份_${todayISO()}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast("已导出 JSON 备份文件");
+}
+
+function importJSON(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(String(reader.result));
+      if (!data || typeof data.userState !== "object") throw new Error("格式无效");
+      userState = { ...userState, ...data.userState };
+      if (data.metaState && typeof data.metaState === "object") {
+        metaState = { ...metaState, ...data.metaState };
+      }
+      saveState(false);
+      renderContent();
+      showToast("备份已导入恢复 ✓");
+    } catch {
+      showToast("导入失败：请选择本页面导出的 JSON 备份文件");
+    }
+  };
+  reader.readAsText(file, "utf-8");
+}
+
+function init() {
+  renderCategoryChips();
+  updateMetaUI();
+  renderContent();
+
+  const searchInput = document.getElementById("searchInput");
+  const searchClear = document.getElementById("searchClear");
+  searchInput.addEventListener("input", () => {
+    searchClear.style.display = searchInput.value ? "block" : "none";
+    renderContent();
+  });
+  searchClear.addEventListener("click", () => {
+    searchInput.value = "";
+    searchClear.style.display = "none";
+    renderContent();
+  });
+
+  ["sourceFilter", "acFilter", "wlbFilter", "statusFilter", "sortSelect", "priorityOnly", "starOnly"].forEach(id => {
+    document.getElementById(id).addEventListener("change", () => {
+      if (id === "statusFilter") quickStatusMode = "";
+      renderContent();
+    });
+  });
+
+  document.getElementById("resetFiltersBtn").addEventListener("click", resetFilters);
+
+  document.querySelectorAll(".view-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".view-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentView = btn.dataset.view;
+      renderContent();
+    });
+  });
+
+  document.querySelectorAll(".stat-card").forEach(card => {
+    card.addEventListener("click", () => {
+      const qs = card.dataset.quickStatus;
+      document.getElementById("statusFilter").value = "";
+      quickStatusMode = (quickStatusMode === qs) ? "" : qs;
+      if (qs === "拿Offer") {
+        quickStatusMode = "";
+        document.getElementById("statusFilter").value = "拿Offer";
+      }
+      renderContent();
+    });
+  });
+
+  document.getElementById("exportCsvBtn").addEventListener("click", exportCSV);
+  document.getElementById("exportJsonBtn").addEventListener("click", exportJSON);
+  document.getElementById("importJsonBtn").addEventListener("click", () => {
+    document.getElementById("importFileInput").click();
+  });
+  document.getElementById("importFileInput").addEventListener("change", e => {
+    const f = e.target.files[0];
+    if (f) importJSON(f);
+    e.target.value = "";
+  });
+
+  document.getElementById("modalCloseBtn").addEventListener("click", () => closeModal(false));
+  document.getElementById("modalSaveBtn").addEventListener("click", () => closeModal(true));
+  document.getElementById("detailModal").addEventListener("click", e => {
+    if (e.target.id === "detailModal") closeModal(false);
+  });
+  document.getElementById("modalStarBtn").addEventListener("click", e => {
+    const cur = e.target.dataset.starred === "1";
+    e.target.dataset.starred = cur ? "0" : "1";
+    e.target.textContent = cur ? "☆ 星标" : "★ 已星标";
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && activeModalId) closeModal(false);
+  });
+
+  const radarToggleBtn = document.getElementById("radarToggleBtn");
+  const radarBody = document.getElementById("radarBody");
+  radarToggleBtn.addEventListener("click", () => {
+    const open = radarBody.classList.toggle("open");
+    radarToggleBtn.textContent = open ? "收起详情" : "展开详情";
+  });
+  loadRadarStatus();
+}
+
+async function loadRadarStatus() {
+  const dot = document.getElementById("radarDot");
+  const badge = document.getElementById("radarBadge");
+  const summary = document.getElementById("radarSummary");
+  const body = document.getElementById("radarBody");
+  const toggleBtn = document.getElementById("radarToggleBtn");
+
+  if (location.protocol === "file:") {
+    badge.textContent = "本地打开模式";
+    summary.textContent = "当前通过本地文件打开，浏览器不允许直接读取监控结果。部署到 GitHub Pages 后，这里会自动显示每日监测到的新开放岗位；本地可在 monitor/state/seen_jobs.csv 中查看。";
+    body.innerHTML = `<div class="radar-summary">提示：你也可以先用本页打卡管理 62 家公司，自动监控会在 GitHub Actions 运行后每日发邮件到 yangkaihui0113@163.com。</div>`;
+    return;
+  }
+
+  try {
+    const ts = Date.now();
+    const [seenRes, runRes] = await Promise.all([
+      fetch(`../monitor/state/seen_jobs.json?t=${ts}`, { cache: "no-store" }),
+      fetch(`../monitor/state/last_run.json?t=${ts}`, { cache: "no-store" })
+    ]);
+
+    const seenMap = seenRes.ok ? await seenRes.json() : {};
+    const lastRun = runRes.ok ? await runRes.json() : null;
+    const jobs = Object.values(seenMap || {}).sort((a, b) =>
+      String(b.first_seen || "").localeCompare(String(a.first_seen || ""))
+    );
+
+    const hasRun = !!(lastRun && lastRun.ran_at);
+    if (!hasRun && !jobs.length) {
+      badge.textContent = "等待首次巡检";
+      summary.textContent = "GitHub Actions 尚未完成首次监控运行。到仓库 Actions 页面点 Run workflow 跑完一次后，这里就会显示最新监测到的岗位和各家官网状态。";
+      body.innerHTML = "";
+      return;
+    }
+
+    dot.classList.remove("idle");
+    badge.textContent = `累计发现 ${jobs.length} 条`;
+
+    const parts = [];
+    if (hasRun) {
+      parts.push(`最近巡检：${lastRun.ran_at}`);
+      parts.push(`扫描 ${lastRun.sites_checked || 0} 个网址`);
+      parts.push(`本轮匹配 ${lastRun.matched_this_run || 0} 条（新增 ${lastRun.new_this_run || 0} 条）`);
+    }
+    summary.textContent = parts.join(" · ") || "已加载历史监控岗位记录";
+
+    const jobsHtml = jobs.length
+      ? `<div class="radar-jobs">${jobs.slice(0, 24).map(j => `
+          <div class="radar-job-item">
+            <div style="display:flex;justify-content:space-between;gap:6px;align-items:center">
+              <span class="badge priority">${escapeHtml(j.company)}</span>
+              <span class="radar-job-meta">${escapeHtml(String(j.first_seen || "").slice(0, 10))}</span>
+            </div>
+            <div class="radar-job-title">${escapeHtml(j.title)}</div>
+            <div class="radar-job-meta">地点：${escapeHtml(j.location || "未标注")}</div>
+            <div style="margin-top:4px">
+              <a class="link-btn" style="padding:4px 10px;font-size:11.5px" href="${escapeHtml(j.url)}" target="_blank" rel="noopener noreferrer">直达投递 ↗</a>
+            </div>
+          </div>
+        `).join("")}</div>`
+      : `<div class="radar-summary">暂无匹配到「上海 + 市场/社媒/PR/品牌/专员 + 2027/校招/应届」的新岗位。可检查下方需人工抽查的动态官网，或在监控配置里用 --loose-campus 放宽校招词。</div>`;
+
+    const attnSites = (lastRun && Array.isArray(lastRun.sites))
+      ? lastRun.sites.filter(s => ["blocked", "js_required", "error"].includes(s.status))
+      : [];
+    const attnHtml = attnSites.length
+      ? `<div class="radar-attn">
+          <div style="font-weight:700;margin-bottom:5px">以下 ${attnSites.length} 个官网因动态渲染/反爬未能自动抓全（建议点开顺手看看）：</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px 12px">
+            ${attnSites.map(s => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.company)} (${escapeHtml(s.status)}) ↗</a>`).join("")}
+          </div>
+        </div>`
+      : "";
+
+    body.innerHTML = jobsHtml + attnHtml;
+    if (jobs.length > 0) {
+      body.classList.add("open");
+      toggleBtn.textContent = "收起详情";
+    }
+  } catch {
+    badge.textContent = "暂未读取到状态";
+    summary.textContent = "尚未检测到 monitor/state 下的运行报告（首次运行 GitHub Actions 后会自动生成）。";
+  }
+}
+
+init();
+</script>
+</body>
+</html>
