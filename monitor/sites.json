@@ -3,21 +3,28 @@
     "company": "耐克 Nike",
     "source": "已筛选",
     "category": "时尚运动",
-    "url": "https://jobs.nike.com",
-    "strategy": "auto",
+    "url": "https://nike.wd1.myworkdayjobs.com/nke",
+    "strategy": "workday_cxs",
     "priority": true,
     "enabled": true,
-    "notes": "Nike 官网为动态前端/反爬较严，建议开启 --use-playwright 或补充具体地区列表页"
+    "notes": "Workday CXS JSON API（Nike 大中华区上海岗位）",
+    "wd_host": "nike.wd1.myworkdayjobs.com",
+    "wd_tenant": "nike",
+    "wd_site": "nke",
+    "wd_site_fallbacks": [
+      "Nike",
+      "External"
+    ]
   },
   {
     "company": "阿迪达斯 adidas",
     "source": "已筛选",
     "category": "时尚运动",
-    "url": "https://careers.adidas-group.com",
-    "strategy": "auto",
+    "url": "https://careers.adidas-group.com/s/shanghai",
+    "strategy": "adidas",
     "priority": true,
     "enabled": true,
-    "notes": "adidas 招聘页含动态筛选，建议配合 --use-playwright"
+    "notes": "adidas 上海专属页 + 官方 XML Feed"
   },
   {
     "company": "露露乐蒙 lululemon",
@@ -43,21 +50,35 @@
     "company": "戴森 Dyson",
     "source": "已筛选",
     "category": "快消生活",
-    "url": "https://careers.dyson.com",
-    "strategy": "auto",
+    "url": "https://dyson.wd3.myworkdayjobs.com/Dyson",
+    "strategy": "workday_cxs",
     "priority": true,
     "enabled": true,
-    "notes": "Dyson 官网多为前端渲染，必要时开启 --use-playwright"
+    "notes": "Workday CXS JSON API（戴森 Dyson 上海岗位）",
+    "wd_host": "dyson.wd3.myworkdayjobs.com",
+    "wd_tenant": "dyson",
+    "wd_site": "Dyson",
+    "wd_site_fallbacks": [
+      "Dyson_Careers",
+      "External",
+      "Careers"
+    ]
   },
   {
     "company": "乐高集团 LEGO",
     "source": "已筛选",
     "category": "快消生活",
-    "url": "https://www.lego.com/careers",
-    "strategy": "auto",
+    "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External",
+    "strategy": "workday_cxs",
     "priority": true,
     "enabled": true,
-    "notes": "LEGO 招聘页多为前端渲染/ATS"
+    "notes": "Workday CXS JSON API（乐高 LEGO 上海岗位）",
+    "wd_host": "lego.wd103.myworkdayjobs.com",
+    "wd_tenant": "lego",
+    "wd_site": "LEGO_External",
+    "wd_site_fallbacks": [
+      "LEGO"
+    ]
   },
   {
     "company": "勃林格殷格翰 BI (动保宠物健康)",
@@ -233,11 +254,11 @@
     "company": "Microsoft 微软 (上海市场/设计传播)",
     "source": "已筛选",
     "category": "科技生活",
-    "url": "https://careers.microsoft.com",
-    "strategy": "microsoft_api",
+    "url": "https://careers.microsoft.com/v2/global/en/search.html?loc=Shanghai&lc=China",
+    "strategy": "auto",
     "priority": true,
     "enabled": true,
-    "notes": "Microsoft 支持 Eightfold/PCSX 搜索接口，本脚本内置公开搜索接口尝试 + HTML/Playwright 回退"
+    "notes": "微软上海搜索页（原 gcsservices 接口证书不匹配，动态加载建议开启 Playwright）"
   },
   {
     "company": "Google 谷歌 (上海客户营销支持)",
@@ -363,41 +384,61 @@
     "company": "硕腾 Zoetis（宠物健康/动保全球龙头）",
     "source": "公司补充",
     "category": "宠物健康",
-    "url": "https://careers.zoetis.com",
-    "strategy": "auto",
+    "url": "https://zoetis.wd5.myworkdayjobs.com/zoetis",
+    "strategy": "workday_cxs",
     "priority": true,
     "enabled": true,
-    "notes": "硕腾官网多为 Workday/动态页面"
+    "notes": "Workday CXS JSON API（硕腾 Zoetis 上海岗位）",
+    "wd_host": "zoetis.wd5.myworkdayjobs.com",
+    "wd_tenant": "zoetis",
+    "wd_site": "zoetis",
+    "wd_site_fallbacks": [
+      "Zoetis"
+    ]
   },
   {
     "company": "玛氏宠物营养 Mars Petcare（皇家/伟嘉/美士）",
     "source": "公司补充",
     "category": "宠物食品",
-    "url": "https://careers.mars.com",
-    "strategy": "auto",
+    "url": "https://mars.wd3.myworkdayjobs.com/bettertogether",
+    "strategy": "workday_cxs",
     "priority": true,
     "enabled": true,
-    "notes": "Mars 宠物常使用 Phenom/Workday，建议必要时开启 --use-playwright"
+    "notes": "Workday CXS JSON API（玛氏宠物 Mars 上海岗位）",
+    "wd_host": "mars.wd3.myworkdayjobs.com",
+    "wd_tenant": "mars",
+    "wd_site": "bettertogether",
+    "wd_site_fallbacks": [
+      "Mars_Careers",
+      "External"
+    ]
   },
   {
     "company": "雀巢普瑞纳 Nestlé Purina（冠能/珍致/喜跃）",
     "source": "公司补充",
     "category": "宠物食品",
-    "url": "https://nestle.com.cn/jobs",
-    "strategy": "auto",
+    "url": "https://app.mokahr.com/campus-recruitment/nestlegcr",
+    "strategy": "moka",
     "priority": true,
     "enabled": true,
-    "notes": "雀巢中国校招/社招页面，亦可关注 Moka 校招入口"
+    "notes": "雀巢大中华区 Moka 官方校招通道（替代原 403 门户）",
+    "moka_org_id": "nestlegcr"
   },
   {
     "company": "礼蓝动保 Elanco（拜耳动保整合/爱沃克）",
     "source": "公司补充",
     "category": "宠物健康",
-    "url": "https://careers.elanco.com",
-    "strategy": "auto",
+    "url": "https://elanco.wd5.myworkdayjobs.com/External_Career",
+    "strategy": "workday_cxs",
     "priority": true,
     "enabled": true,
-    "notes": "礼蓝官网多为 Workday/动态页面"
+    "notes": "Workday CXS JSON API（礼蓝 Elanco，已修复原失效域名）",
+    "wd_host": "elanco.wd5.myworkdayjobs.com",
+    "wd_tenant": "elanco",
+    "wd_site": "External_Career",
+    "wd_site_fallbacks": [
+      "Elanco"
+    ]
   },
   {
     "company": "诗华动保 Ceva（法国动保/费利威猫咪安抚）",
@@ -473,21 +514,21 @@
     "company": "拜尔斯道夫 Beiersdorf（妮维雅/优色林/莱珀妮）",
     "source": "公司补充",
     "category": "美妆护肤",
-    "url": "https://beiersdorf.com/career",
+    "url": "https://www.beiersdorf.com/career/job-search",
     "strategy": "auto",
     "priority": true,
     "enabled": true,
-    "notes": "Beiersdorf 招聘页可能为动态列表"
+    "notes": "拜尔斯道夫全球岗位搜索页（若为动态加载可试 Playwright）"
   },
   {
     "company": "娇韵诗 Clarins（法系高端护肤）",
     "source": "公司补充",
     "category": "美妆护肤",
-    "url": "https://groupeclarins.com/en/careers",
+    "url": "https://www.groupeclarins.com/en/job-offers/",
     "strategy": "auto",
     "priority": true,
     "enabled": true,
-    "notes": "Clarins 招聘页可能为动态列表"
+    "notes": "娇韵诗全球岗位列表页"
   },
   {
     "company": "欧舒丹 L'Occitane（法系个护/艾丽美）",
@@ -503,11 +544,19 @@
     "company": "普伊格 Puig（祖玛珑/Byredo/Penhaligon's/夏洛特蒂尔伯里）",
     "source": "公司补充",
     "category": "美妆香氛",
-    "url": "https://puig.com/en/talent",
-    "strategy": "auto",
+    "url": "https://puig.wd3.myworkdayjobs.com/Puig",
+    "strategy": "workday_cxs",
     "priority": true,
     "enabled": true,
-    "notes": "Puig 招聘页多为动态渲染"
+    "notes": "Workday CXS JSON API（普伊格 Puig 上海岗位）",
+    "wd_host": "puig.wd3.myworkdayjobs.com",
+    "wd_tenant": "puig",
+    "wd_site": "Puig",
+    "wd_site_fallbacks": [
+      "External",
+      "Puig_Careers",
+      "en-US"
+    ]
   },
   {
     "company": "科蒂 Coty（古驰美妆/巴宝莉美妆/Philosophy）",
@@ -563,21 +612,21 @@
     "company": "奇华顿 Givaudan / 芬美意 dsm-firmenich（香精巨头）",
     "source": "公司补充",
     "category": "美妆香氛供应链",
-    "url": "https://www.givaudan.com/careers",
-    "strategy": "auto",
+    "url": "https://jobs.givaudan.com/search/?q=&locationsearch=Shanghai",
+    "strategy": "successfactors",
     "priority": true,
     "enabled": true,
-    "notes": "Givaudan 奇华顿使用 SuccessFactors/动态系统"
+    "notes": "奇华顿 SAP SuccessFactors 上海岗位搜索页"
   },
   {
     "company": "奇华顿 Givaudan / 芬美意 dsm-firmenich（香精巨头）",
     "source": "公司补充",
     "category": "美妆香氛供应链",
-    "url": "https://www.dsm-firmenich.com/careers",
+    "url": "https://careers.dsm-firmenich.com/en/jobs/?location=Shanghai",
     "strategy": "auto",
     "priority": true,
     "enabled": true,
-    "notes": "dsm-firmenich 芬美意使用动态招聘系统"
+    "notes": "芬美意 dsm-firmenich 上海岗位搜索页"
   },
   {
     "company": "汉高 Henkel（施华蔻/沙宣个护/消费品）",

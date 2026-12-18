@@ -2180,6 +2180,7 @@ async function loadRadarStatus() {
     );
 
     const hasRun = !!(lastRun && lastRun.ran_at);
+    const shRoleJobs = (lastRun && Array.isArray(lastRun.shanghai_role_jobs)) ? lastRun.shanghai_role_jobs : [];
     if (!hasRun && !jobs.length) {
       badge.textContent = "等待首次巡检";
       summary.textContent = "GitHub Actions 尚未完成首次监控运行。到仓库 Actions 页面点 Run workflow 跑完一次后，这里就会显示最新监测到的岗位和各家官网状态。";
@@ -2188,31 +2189,49 @@ async function loadRadarStatus() {
     }
 
     dot.classList.remove("idle");
-    badge.textContent = `累计发现 ${jobs.length} 条`;
+    badge.textContent = jobs.length > 0
+      ? `校招匹配 ${jobs.length} 条 · 对口 ${shRoleJobs.length} 条`
+      : `上海对口岗 ${shRoleJobs.length} 条`;
 
     const parts = [];
     if (hasRun) {
       parts.push(`最近巡检：${lastRun.ran_at}`);
       parts.push(`扫描 ${lastRun.sites_checked || 0} 个网址`);
-      parts.push(`本轮匹配 ${lastRun.matched_this_run || 0} 条（新增 ${lastRun.new_this_run || 0} 条）`);
+      parts.push(`上海对口市场/品牌/PR岗 ${lastRun.shanghai_role_total || shRoleJobs.length} 条`);
+      parts.push(`严格含校招词 ${lastRun.matched_this_run || 0} 条`);
     }
     summary.textContent = parts.join(" · ") || "已加载历史监控岗位记录";
 
-    const jobsHtml = jobs.length
-      ? `<div class="radar-jobs">${jobs.slice(0, 24).map(j => `
-          <div class="radar-job-item">
-            <div style="display:flex;justify-content:space-between;gap:6px;align-items:center">
-              <span class="badge priority">${escapeHtml(j.company)}</span>
-              <span class="radar-job-meta">${escapeHtml(String(j.first_seen || "").slice(0, 10))}</span>
-            </div>
-            <div class="radar-job-title">${escapeHtml(j.title)}</div>
-            <div class="radar-job-meta">地点：${escapeHtml(j.location || "未标注")}</div>
-            <div style="margin-top:4px">
-              <a class="link-btn" style="padding:4px 10px;font-size:11.5px" href="${escapeHtml(j.url)}" target="_blank" rel="noopener noreferrer">直达投递 ↗</a>
-            </div>
+    const renderRadarCards = (arr, label) => `
+      <div style="font-size:12.5px;font-weight:700;color:var(--ink);margin:8px 0 4px">${label}（${arr.length}）</div>
+      <div class="radar-jobs">${arr.slice(0, 30).map(j => `
+        <div class="radar-job-item">
+          <div style="display:flex;justify-content:space-between;gap:6px;align-items:center">
+            <span class="badge priority">${escapeHtml(splitName(j.company).main)}</span>
+            <span class="radar-job-meta">${escapeHtml(j.posted_on || String(j.first_seen || "").slice(0, 10))}</span>
           </div>
-        `).join("")}</div>`
-      : `<div class="radar-summary">暂无匹配到「上海 + 市场/社媒/PR/品牌/专员 + 2027/校招/应届」的新岗位。可检查下方需人工抽查的动态官网，或在监控配置里用 --loose-campus 放宽校招词。</div>`;
+          <div class="radar-job-title">${escapeHtml(j.title)}</div>
+          <div class="radar-job-meta">地点：${escapeHtml(j.location || "未标注")}${j.matched_campus ? ` · 校招词：${escapeHtml(j.matched_campus)}` : ""}</div>
+          <div style="margin-top:4px">
+            <a class="link-btn" style="padding:4px 10px;font-size:11.5px" href="${escapeHtml(j.url)}" target="_blank" rel="noopener noreferrer">直达投递 ↗</a>
+          </div>
+        </div>
+      `).join("")}</div>
+    `;
+
+    let jobsHtml = "";
+    if (jobs.length) {
+      jobsHtml += renderRadarCards(jobs, "✿ 严格匹配（上海 + 岗位词 + 2027/校招词）");
+    }
+    if (shRoleJobs.length) {
+      const nonStrict = shRoleJobs.filter(r => !jobs.some(s => s.job_id === r.job_id));
+      if (nonStrict.length) {
+        jobsHtml += renderRadarCards(nonStrict, "✦ 全部上海对口岗位（未标 2027/校招词，供参考）");
+      }
+    }
+    if (!jobs.length && !shRoleJobs.length) {
+      jobsHtml = `<div class="radar-summary">本轮暂未抓取到符合关键词的上海岗位。可查看下方需人工抽查的动态官网。</div>`;
+    }
 
     const attnSites = (lastRun && Array.isArray(lastRun.sites))
       ? lastRun.sites.filter(s => ["blocked", "js_required", "error"].includes(s.status))
@@ -2221,13 +2240,13 @@ async function loadRadarStatus() {
       ? `<div class="radar-attn">
           <div style="font-weight:700;margin-bottom:5px">以下 ${attnSites.length} 个官网因动态渲染/反爬未能自动抓全（建议点开顺手看看）：</div>
           <div style="display:flex;flex-wrap:wrap;gap:6px 12px">
-            ${attnSites.map(s => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.company)} (${escapeHtml(s.status)}) ↗</a>`).join("")}
+            ${attnSites.map(s => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(splitName(s.company).main)} (${escapeHtml(s.status)}) ↗</a>`).join("")}
           </div>
         </div>`
       : "";
 
     body.innerHTML = jobsHtml + attnHtml;
-    if (jobs.length > 0) {
+    if (jobs.length > 0 || shRoleJobs.length > 0) {
       body.classList.add("open");
       toggleBtn.textContent = "收起详情";
     }

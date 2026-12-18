@@ -1,27 +1,21 @@
 """
 2027 上海外企春招官网岗位自动监控脚本（0 token，纯 Python 规则抓取 + 去重 + 邮件/微信提醒）
 
+已内置多策略适配器：
+  - workday_cxs     : 直连 Workday 公开 CXS JSON API（耐克、玛氏、乐高、硕腾、礼蓝、戴森、Puig 等）
+  - successfactors  : 解析 SAP SuccessFactors 上海搜索页（奇华顿等）
+  - moka            : 尝试 Moka 校招公开接口 + HTML 回退（雀巢普瑞纳等）
+  - microsoft_api   : 微软搜索接口尝试 + HTML 回退
+  - auto / html     : JSON-LD JobPosting + HTML 岗位链接扫描（可选 Playwright 兜底）
+
 常用命令:
-    # 1. 首次建库（仅记录现有岗位，不轰炸发邮件）
-    python monitor/monitor.py --init
-
-    # 2. 日常运行（发现新岗位才发提醒）
-    python monitor/monitor.py
-
-    # 3. 测试运行（不改去重库、不发通知，仅在终端看抓到了什么）
-    python monitor/monitor.py --dry-run
-
-    # 4. 对纯前端 JS 渲染官网启用 Playwright 无头浏览器兜底（需先安装 playwright）
-    python monitor/monitor.py --use-playwright
-
-    # 5. 监控全部 59 个去重网址（默认仅监控 sites.json 中 enabled=true 的重点公司）
-    python monitor/monitor.py --all
-
-    # 6. 放宽“校招关键词”要求（只要满足 上海 + 岗位关键词 就提醒）
-    python monitor/monitor.py --loose-campus
-
-    # 7. 测试 163 邮箱 / PushPlus / Server酱 推送通道是否配置成功
-    python monitor/monitor.py --test-notify
+    python monitor/monitor.py --init             # 首次建库（不发提醒）
+    python monitor/monitor.py                    # 日常运行（发现新岗才发提醒）
+    python monitor/monitor.py --dry-run          # 试跑不写入状态文件、不发提醒
+    python monitor/monitor.py --loose-campus     # 放宽校招词（上海 + 岗位词即算匹配）
+    python monitor/monitor.py --use-playwright   # 动态 JS 页面启用无头浏览器兜底
+    python monitor/monitor.py --all              # 扫描 sites.json 全部网址
+    python monitor/monitor.py --test-notify      # 测试 163 邮箱 / PushPlus / Server酱
 """
 
 from __future__ import annotations
@@ -43,7 +37,7 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from pathlib import Path
 from typing import Any
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup
@@ -61,7 +55,6 @@ SITES_PATH = MONITOR_DIR / "sites.json"
 
 SH_TZ = timezone(timedelta(hours=8))
 
-# 常见 JS 框架空壳或反爬页面特征
 BLOCKED_SIGNALS = (
     "access denied",
     "attention required",
@@ -92,6 +85,7 @@ class JobItem:
     source_url: str
     matched_role: str
     matched_campus: str
+    posted_on: str
     first_seen: str
 
 
@@ -99,8 +93,10 @@ class JobItem:
 class SiteResult:
     company: str
     url: str
+    strategy: str
     status: str  # ok | empty | js_required | blocked | error
     candidates_found: int
+    shanghai_role_count: int
     matched_count: int
     message: str
 
@@ -153,10 +149,237 @@ def clean_text(s: str) -> str:
     return re.sub(r"\s+", " ", (s or "")).strip()
 
 
+# ---------------------------------------------------------------------------
+# Workday CXS JSON API 适配器（公开发布、无需登录、最快最准）
+# ---------------------------------------------------------------------------
+def fetch_workday_cxs(
+    session: requests.Session,
+    site: dict[str, Any],
+    keywords: dict[str, list[str]],
+    timeout: int,
+) -> tuple[list[dict[str, str]], str]:
+    """查询 Workday CXS 上海岗位列表，并对匹配岗位词的条目拉取完整 JD 检查校招关键词。"""
+    host = site["wd_host"]
+    tenant = site["wd_tenant"]
+    wd_site = site["wd_site"]
+    candidate_sites = [wd_site] + list(site.get("wd_site_fallbacks", []))
+
+    headers = {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "Origin": f"https://{host}",
+        "Referer": f"https://{host}/{wd_site}",
+    }
+
+    last_err = ""
+    working_site = None
+    first_page_data = None
+    for sname in dict.fromkeys(candidate_sites):
+        api_url = f"https://{host}/wday/cxs/{tenant}/{sname}/jobs"
+        payload = {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": "Shanghai"}
+        try:
+            r = session.post(api_url, json=payload, headers={**headers, "Referer": f"https://{host}/{sname}"}, timeout=timeout)
+            if r.status_code == 200:
+                d = r.json()
+                if isinstance(d, dict) and "jobPostings" in d:
+                    working_site = sname
+                    first_page_data = d
+                    break
+                last_err = f"{sname}: 返回结构不含 jobPostings"
+            else:
+                last_err = f"{sname}: HTTP {r.status_code}"
+        except Exception as exc:
+            last_err = f"{sname}: {exc}"
+
+    if not working_site or first_page_data is None:
+        raise RuntimeError(f"Workday CXS 不可用 ({last_err})")
+
+    postings: list[dict[str, Any]] = list(first_page_data.get("jobPostings") or [])
+    total = int(first_page_data.get("total") or len(postings))
+    api_url = f"https://{host}/wday/cxs/{tenant}/{working_site}/jobs"
+
+    # 最多翻 4 页（80 条上海岗位），兼顾速度与覆盖
+    offset = 20
+    while offset < min(total, 80):
+        payload = {"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": "Shanghai"}
+        try:
+            r = session.post(api_url, json=payload, headers={**headers, "Referer": f"https://{host}/{working_site}"}, timeout=timeout)
+            if r.status_code != 200:
+                break
+            chunk = (r.json() or {}).get("jobPostings") or []
+            if not chunk:
+                break
+            postings.extend(chunk)
+            offset += 20
+        except Exception:
+            break
+
+    role_kws = keywords.get("role", [])
+    loc_kws = keywords.get("location", [])
+    out: list[dict[str, str]] = []
+    detail_fetched = 0
+
+    for p in postings:
+        title = clean_text(str(p.get("title") or ""))
+        if not title:
+            continue
+        loc = clean_text(str(p.get("locationsText") or "")) or "未标注"
+        posted_on = clean_text(str(p.get("postedOn") or ""))
+        ext_path = str(p.get("externalPath") or "")
+        job_url = f"https://{host}/{working_site}{ext_path}" if ext_path else f"https://{host}/{working_site}"
+        ctx = f"{title} {loc} {posted_on}"
+
+        # 若列表已明确在上海且标题含岗位词，再拉取 JD 详情补全校招词判定（每家最多查 15 个详情避免耗时）
+        if (keyword_hits(loc, loc_kws) or keyword_hits(title, loc_kws)) and keyword_hits(title, role_kws) and ext_path and detail_fetched < 15:
+            detail_url = f"https://{host}/wday/cxs/{tenant}/{working_site}{ext_path}"
+            try:
+                dr = session.get(detail_url, headers={"Accept": "application/json"}, timeout=timeout)
+                if dr.status_code == 200:
+                    info = (dr.json() or {}).get("jobPostingInfo") or {}
+                    jd_html = str(info.get("jobDescription") or "")
+                    jd_text = clean_text(BeautifulSoup(jd_html, "html.parser").get_text(" "))
+                    ctx = f"{ctx} {jd_text[:2500]}"
+                    if info.get("jobPostingId") and not posted_on:
+                        posted_on = clean_text(str(info.get("startDate") or ""))
+                    if info.get("location"):
+                        loc = clean_text(str(info.get("location")))
+                    detail_fetched += 1
+            except Exception:
+                pass
+
+        out.append({
+            "title": title,
+            "location": loc,
+            "url": job_url,
+            "posted_on": posted_on,
+            "context": ctx,
+        })
+
+    note = f"Workday CXS ({working_site}) 共 {total} 条上海搜索结果，读取 {len(postings)} 条（深查JD {detail_fetched} 条）"
+    return out, note
+
+
+# ---------------------------------------------------------------------------
+# SAP SuccessFactors 搜索页适配器（如 jobs.givaudan.com）
+# ---------------------------------------------------------------------------
+def fetch_successfactors(
+    session: requests.Session,
+    url: str,
+    timeout: int,
+) -> tuple[list[dict[str, str]], str]:
+    r = session.get(url, timeout=timeout, allow_redirects=True)
+    r.raise_for_status()
+    soup = BeautifulSoup(r.text or "", "html.parser")
+    out: list[dict[str, str]] = []
+    seen = set()
+
+    for row in soup.select("tr.data-row, li.job-tile, div.job-result-item"):
+        a = row.select_one("a.jobTitle-link, a.job-title-link, a[href*='/job/']")
+        if not a or not a.get("href"):
+            continue
+        title = clean_text(a.get_text(" "))
+        if not title:
+            continue
+        job_url = urljoin(url, a["href"].strip())
+        if job_url in seen:
+            continue
+        seen.add(job_url)
+        loc_el = row.select_one(".jobLocation, .job-location, span[class*='location']")
+        date_el = row.select_one(".jobDate, .job-date, span[class*='date']")
+        loc = clean_text(loc_el.get_text(" ")) if loc_el else "Shanghai / 上海"
+        posted_on = clean_text(date_el.get_text(" ")) if date_el else ""
+        out.append({
+            "title": title,
+            "location": loc or "未标注",
+            "url": job_url,
+            "posted_on": posted_on,
+            "context": f"{title} {loc} {posted_on}",
+        })
+
+    # 回退到通用 a[href*="/job/"]
+    if not out:
+        for a in soup.select("a[href*='/job/']"):
+            href = a.get("href", "").strip()
+            title = clean_text(a.get_text(" "))
+            if not href or len(title) < 4:
+                continue
+            job_url = urljoin(url, href)
+            if job_url in seen:
+                continue
+            seen.add(job_url)
+            parent_text = clean_text(a.parent.get_text(" ")) if a.parent else title
+            loc = "Shanghai / 上海" if re.search(r"shanghai|上海", parent_text, re.I) else "未标注"
+            out.append({
+                "title": title,
+                "location": loc,
+                "url": job_url,
+                "posted_on": "",
+                "context": parent_text[:400],
+            })
+    return out, f"SuccessFactors 解析 {len(out)} 条岗位"
+
+
+# ---------------------------------------------------------------------------
+# Moka 校园招聘公开接口尝试（如 nestlegcr）
+# ---------------------------------------------------------------------------
+def fetch_moka_campus(
+    session: requests.Session,
+    org_id: str,
+    base_url: str,
+    timeout: int,
+) -> tuple[list[dict[str, str]], str]:
+    api_url = "https://app.mokahr.com/api/outer/ats-jc-apply/website/jobs"
+    payload = {
+        "orgId": org_id,
+        "site": "campus",
+        "needStat": False,
+        "limit": 50,
+        "offset": 0,
+        "query": "",
+    }
+    headers = {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "Referer": base_url,
+    }
+    r = session.post(api_url, json=payload, headers=headers, timeout=timeout)
+    r.raise_for_status()
+    data = r.json()
+    jobs = (data.get("data") or {}).get("jobs") or data.get("jobs") or []
+    out: list[dict[str, str]] = []
+    for j in jobs:
+        title = clean_text(str(j.get("title") or ""))
+        if not title:
+            continue
+        jid = j.get("id")
+        locs = j.get("locations") or []
+        loc_parts = []
+        if isinstance(locs, list):
+            for l in locs:
+                if isinstance(l, dict):
+                    loc_parts.append(str(l.get("city") or l.get("address") or l.get("name") or ""))
+                else:
+                    loc_parts.append(str(l))
+        loc_str = ", ".join(x for x in loc_parts if x) or "未标注"
+        dept = clean_text(str((j.get("department") or {}).get("name") if isinstance(j.get("department"), dict) else j.get("department") or ""))
+        job_url = f"{base_url}#/job/{jid}" if jid else base_url
+        posted_on = clean_text(str(j.get("publishedAt") or j.get("createdAt") or ""))[:10]
+        out.append({
+            "title": title,
+            "location": loc_str,
+            "url": job_url,
+            "posted_on": posted_on,
+            "context": f"{title} {loc_str} {dept} 校招 2027",
+        })
+    return out, f"Moka 校招接口返回 {len(out)} 条岗位"
+
+
+# ---------------------------------------------------------------------------
+# 通用 JSON-LD / HTML / Microsoft / Playwright
+# ---------------------------------------------------------------------------
 def extract_jsonld_jobs(soup: BeautifulSoup, base_url: str) -> list[dict[str, str]]:
-    """提取 schema.org JobPosting 结构化数据（很多外企招聘页内置，最干净准确）。"""
     results: list[dict[str, str]] = []
-    for tag in soup.find_all("script", attrs={"type": re.compile("ld\\+json", re.I)}):
+    for tag in soup.find_all("script", attrs={"type": re.compile(r"ld\+json", re.I)}):
         raw = tag.string or tag.get_text()
         if not raw or "JobPosting" not in raw:
             continue
@@ -183,9 +406,7 @@ def extract_jsonld_jobs(soup: BeautifulSoup, base_url: str) -> list[dict[str, st
             title = clean_text(str(it.get("title") or ""))
             if not title:
                 continue
-            url = str(it.get("url") or base_url)
-            url = urljoin(base_url, url)
-
+            url = urljoin(base_url, str(it.get("url") or base_url))
             loc_parts: list[str] = []
             jloc = it.get("jobLocation")
             locs = jloc if isinstance(jloc, list) else ([jloc] if jloc else [])
@@ -205,16 +426,16 @@ def extract_jsonld_jobs(soup: BeautifulSoup, base_url: str) -> list[dict[str, st
                 "title": title,
                 "location": ", ".join(dict.fromkeys(loc_parts)) or "未标注（详见链接）",
                 "url": url,
-                "context": f"{title} {' '.join(loc_parts)} {desc[:400]}",
+                "posted_on": clean_text(str(it.get("datePosted") or ""))[:10],
+                "context": f"{title} {' '.join(loc_parts)} {desc[:600]}",
             })
     return results
 
 
 def extract_anchor_candidates(soup: BeautifulSoup, base_url: str) -> list[dict[str, str]]:
-    """从 HTML 链接中提取疑似岗位条目。"""
     results: list[dict[str, str]] = []
     seen = set()
-    job_url_hint = re.compile(r"(job|career|position|opening|role|opportunit|requisition|campus|graduat|vacanc|talent)", re.I)
+    job_url_hint = re.compile(r"(job|career|position|opening|role|opportunit|requisition|campus|graduat|vacanc|talent|/j/)", re.I)
 
     for a in soup.find_all("a", href=True):
         href = a["href"].strip()
@@ -224,7 +445,6 @@ def extract_anchor_candidates(soup: BeautifulSoup, base_url: str) -> list[dict[s
         title = clean_text(a.get_text(" "))
         if len(title) < 4 or len(title) > 160:
             continue
-        # Look at parent container text for location / campus clues
         parent = a.parent
         context_text = title
         if parent:
@@ -246,49 +466,61 @@ def extract_anchor_candidates(soup: BeautifulSoup, base_url: str) -> list[dict[s
             "title": title,
             "location": loc,
             "url": full_url,
+            "posted_on": "",
             "context": context_text,
         })
     return results
 
 
-def fetch_microsoft_api(session: requests.Session, timeout: int, base_url: str) -> list[dict[str, str]]:
-    """尝试调用微软公开搜索接口抓取上海地区校招/市场相关岗位（若接口变更则返回空并回退 HTML）。"""
-    api_url = "https://gcsservices.careers.microsoft.com/search/api/v1/search"
-    params = {
-        "lc": "China",
-        "q": "Marketing Shanghai",
-        "l": "en_us",
-        "pg": 1,
-        "pgSz": 20,
-        "o": "Relevance",
-        "flt": "true",
-    }
-    resp = session.get(api_url, params=params, timeout=timeout, headers={"Accept": "application/json"})
-    resp.raise_for_status()
-    data = resp.json()
-    jobs = (((data or {}).get("operationResult") or {}).get("result") or {}).get("jobs") or []
-    out: list[dict[str, str]] = []
-    for j in jobs:
-        job_id = j.get("jobId")
-        title = clean_text(str(j.get("title") or ""))
-        if not title:
-            continue
-        props = j.get("properties") or {}
-        locs = props.get("locations") or []
-        loc_str = ", ".join(str(x) for x in locs) if isinstance(locs, list) else str(locs)
-        desc = clean_text(str(props.get("description") or ""))
-        detail_url = f"https://jobs.careers.microsoft.com/global/en/job/{job_id}" if job_id else base_url
-        out.append({
-            "title": title,
-            "location": loc_str or "未标注",
-            "url": detail_url,
-            "context": f"{title} {loc_str} {desc[:500]}",
-        })
-    return out
+def fetch_adidas_xml(session: requests.Session, url: str, timeout: int) -> tuple[list[dict[str, str]], str]:
+    """尝试读取 adidas 官方职位页面或 RSS/XML。"""
+    r = session.get(url, timeout=timeout, allow_redirects=True)
+    r.raise_for_status()
+    soup = BeautifulSoup(r.text or "", "html.parser")
+    # 寻找 Job XML-Feed 链接
+    xml_link = None
+    for a in soup.find_all("a", href=True):
+        txt = clean_text(a.get_text(" ")).lower()
+        href = a["href"].strip()
+        if "xml" in txt or "feed" in txt or href.lower().endswith((".xml", ".rss")):
+            if "job" in txt or "job" in href.lower() or "feed" in href.lower():
+                xml_link = urljoin(url, href)
+                break
+    out: list[dict[str, str]] = extract_jsonld_jobs(soup, url) + extract_anchor_candidates(soup, url)
+    note = f"adidas 上海页解析 {len(out)} 条"
+    if xml_link:
+        try:
+            xr = session.get(xml_link, timeout=timeout)
+            if xr.status_code == 200 and "<" in xr.text:
+                xsoup = BeautifulSoup(xr.text, "html.parser")
+                items = xsoup.find_all(["job", "item", "entry"])
+                for it in items:
+                    title_el = it.find("title")
+                    link_el = it.find("url") or it.find("link")
+                    city_el = it.find(["city", "location", "region"])
+                    desc_el = it.find(["description", "summary", "content"])
+                    title = clean_text(title_el.get_text(" ")) if title_el else ""
+                    if not title:
+                        continue
+                    loc = clean_text(city_el.get_text(" ")) if city_el else ""
+                    desc = clean_text(desc_el.get_text(" ")) if desc_el else ""
+                    if not re.search(r"shanghai|上海", f"{title} {loc} {desc[:200]}", re.I):
+                        continue
+                    href = link_el.get("href") if (link_el and link_el.get("href")) else (link_el.get_text(" ") if link_el else url)
+                    out.append({
+                        "title": title,
+                        "location": loc or "Shanghai / 上海",
+                        "url": urljoin(url, clean_text(href)),
+                        "posted_on": "",
+                        "context": f"{title} {loc} {desc[:800]}",
+                    })
+                note = f"adidas XML Feed 解析上海岗位，累计候选 {len(out)} 条"
+        except Exception:
+            pass
+    return out, note
 
 
 def fetch_with_playwright(url: str, timeout_ms: int, user_agent: str) -> str:
-    """可选的 Playwright 渲染抓取（仅在传入 --use-playwright 时使用）。"""
     from playwright.sync_api import sync_playwright  # type: ignore
 
     with sync_playwright() as p:
@@ -321,36 +553,42 @@ def filter_candidates(
     candidates: list[dict[str, str]],
     keywords: dict[str, list[str]],
     require_campus: bool,
-) -> list[JobItem]:
-    matched: list[JobItem] = []
-    seen_ids: set[str] = set()
+) -> tuple[list[JobItem], list[JobItem]]:
+    """返回 (严格匹配校招词的岗位列表, 全部上海+岗位词的对口岗位列表)。"""
+    strict_matched: list[JobItem] = []
+    sh_role_all: list[JobItem] = []
+    seen_strict: set[str] = set()
+    seen_all: set[str] = set()
     now_str = now_sh_str()
 
     loc_kws = keywords.get("location", [])
     role_kws = keywords.get("role", [])
     campus_kws = keywords.get("campus", [])
 
+    # 过滤掉明显不是岗位名的导航/通用词
+    noise_re = re.compile(r"^(home|careers|search jobs|view all|learn more|read more|see all|back to|apply now|login|sign in|cookie|privacy|job search|all jobs|explore|find jobs)$", re.I)
+
     for c in candidates:
         title = clean_text(c.get("title", ""))
+        if not title or noise_re.match(title):
+            continue
         ctx = clean_text(c.get("context", "")) or title
         url = c.get("url", source_url)
         location = c.get("location", "未标注（详见链接）")
+        posted_on = c.get("posted_on", "")
 
-        loc_hits = keyword_hits(ctx, loc_kws) or keyword_hits(location, loc_kws)
-        role_hits = keyword_hits(title, role_kws) or keyword_hits(ctx, role_kws)
+        loc_hits = keyword_hits(location, loc_kws) or keyword_hits(ctx, loc_kws)
+        role_hits = keyword_hits(title, role_kws)
+        if not role_hits:
+            # 对上海明确命中的条目，允许在 context 里仅做宽匹配参考但优先标题命中
+            continue
+        if not loc_hits:
+            continue
+
         campus_hits = keyword_hits(ctx, campus_kws)
-
-        if not loc_hits or not role_hits:
-            continue
-        if require_campus and not campus_hits:
-            continue
-
         jid = make_job_id(company, title, url)
-        if jid in seen_ids:
-            continue
-        seen_ids.add(jid)
 
-        matched.append(JobItem(
+        item = JobItem(
             job_id=jid,
             company=company,
             title=title,
@@ -358,10 +596,20 @@ def filter_candidates(
             url=url,
             source_url=source_url,
             matched_role=", ".join(role_hits[:4]),
-            matched_campus=", ".join(campus_hits[:3]) if campus_hits else "未限制校招词",
+            matched_campus=", ".join(campus_hits[:3]) if campus_hits else "",
+            posted_on=posted_on,
             first_seen=now_str,
-        ))
-    return matched
+        )
+
+        if jid not in seen_all:
+            seen_all.add(jid)
+            sh_role_all.append(item)
+
+        if (not require_campus or campus_hits) and jid not in seen_strict:
+            seen_strict.add(jid)
+            strict_matched.append(item)
+
+    return strict_matched, sh_role_all
 
 
 def scan_site(
@@ -370,7 +618,7 @@ def scan_site(
     config: dict[str, Any],
     use_playwright: bool,
     require_campus: bool,
-) -> tuple[list[JobItem], SiteResult]:
+) -> tuple[list[JobItem], list[JobItem], SiteResult]:
     company = site["company"]
     url = site["url"]
     strategy = site.get("strategy", "auto")
@@ -379,22 +627,53 @@ def scan_site(
     ua = http_cfg.get("user_agent", "Mozilla/5.0")
     keywords = config.get("keywords", {})
 
-    # 1. Special Microsoft API strategy
-    if strategy == "microsoft_api":
+    # 1. Workday CXS JSON API
+    if strategy == "workday_cxs":
         try:
-            api_cands = fetch_microsoft_api(session, timeout, url)
-            if api_cands:
-                matched = filter_candidates(company, url, api_cands, keywords, require_campus)
-                return matched, SiteResult(company, url, "ok", len(api_cands), len(matched), "Microsoft 公开搜索接口")
+            cands, note = fetch_workday_cxs(session, site, keywords, timeout)
+            strict, role_all = filter_candidates(company, url, cands, keywords, require_campus)
+            st = "ok" if (strict or role_all) else "empty"
+            return strict, role_all, SiteResult(company, url, strategy, st, len(cands), len(role_all), len(strict), note)
         except Exception as exc:
-            # Fall back to HTML/Playwright cleanly
-            api_err = str(exc)
+            return [], [], SiteResult(company, url, strategy, "error", 0, 0, 0, str(exc))
+
+    # 2. SAP SuccessFactors
+    if strategy == "successfactors":
+        try:
+            cands, note = fetch_successfactors(session, url, timeout)
+            strict, role_all = filter_candidates(company, url, cands, keywords, require_campus)
+            st = "ok" if (strict or role_all) else "empty"
+            return strict, role_all, SiteResult(company, url, strategy, st, len(cands), len(role_all), len(strict), note)
+        except Exception as exc:
+            return [], [], SiteResult(company, url, strategy, "error", 0, 0, 0, f"SuccessFactors 失败: {exc}")
+
+    # 3. Moka 校招公开接口
+    if strategy == "moka":
+        org_id = site.get("moka_org_id", "")
+        if org_id:
+            try:
+                cands, note = fetch_moka_campus(session, org_id, url, timeout)
+                strict, role_all = filter_candidates(company, url, cands, keywords, require_campus)
+                st = "ok" if (strict or role_all) else "empty"
+                return strict, role_all, SiteResult(company, url, strategy, st, len(cands), len(role_all), len(strict), note)
+            except Exception as exc:
+                api_err = f"Moka 接口回退: {exc}"
         else:
-            api_err = "接口返回空列表"
+            api_err = "缺少 moka_org_id"
     else:
         api_err = ""
 
-    # 2. Standard HTTP HTML fetch
+    # 4. adidas 上海页 + XML Feed
+    if strategy == "adidas":
+        try:
+            cands, note = fetch_adidas_xml(session, url, timeout)
+            strict, role_all = filter_candidates(company, url, cands, keywords, require_campus)
+            st = "ok" if (strict or role_all) else "empty"
+            return strict, role_all, SiteResult(company, url, strategy, st, len(cands), len(role_all), len(strict), note)
+        except Exception as exc:
+            api_err = f"adidas 解析回退: {exc}"
+
+    # 5. 通用 HTTP HTML 抓取
     html_text = ""
     status_code = 0
     try:
@@ -403,13 +682,12 @@ def scan_site(
         html_text = resp.text or ""
     except Exception as exc:
         if not use_playwright:
-            return [], SiteResult(company, url, "error", 0, 0, f"请求失败: {exc}")
+            return [], [], SiteResult(company, url, strategy, "error", 0, 0, 0, f"请求失败: {exc}")
 
     soup = BeautifulSoup(html_text, "html.parser") if html_text else BeautifulSoup("", "html.parser")
     candidates = extract_jsonld_jobs(soup, url) + extract_anchor_candidates(soup, url)
     issue = detect_page_issue(html_text, status_code, len(candidates)) if html_text else "error"
 
-    # 3. Optional Playwright fallback for JS-rendered / empty pages
     if use_playwright and (issue in ("js_required", "error") or len(candidates) < 3):
         try:
             rendered = fetch_with_playwright(url, timeout * 1500, ua)
@@ -421,33 +699,33 @@ def scan_site(
                 status_code = 200
                 issue = detect_page_issue(html_text, status_code, len(candidates))
         except ImportError:
-            return [], SiteResult(company, url, "js_required", len(candidates), 0, "需要安装 playwright：pip install playwright && playwright install chromium")
+            return [], [], SiteResult(company, url, strategy, "js_required", len(candidates), 0, 0, "需要安装 playwright：pip install playwright && playwright install chromium")
         except Exception as exc:
             if not candidates:
-                return [], SiteResult(company, url, "error", 0, 0, f"Playwright 抓取失败: {exc}")
+                return [], [], SiteResult(company, url, strategy, "error", 0, 0, 0, f"Playwright 抓取失败: {exc}")
 
-    matched = filter_candidates(company, url, candidates, keywords, require_campus)
+    strict, role_all = filter_candidates(company, url, candidates, keywords, require_campus)
 
-    if issue == "blocked" and not matched:
-        return [], SiteResult(company, url, "blocked", len(candidates), 0, f"疑似反爬/访问受限 (HTTP {status_code})，请手动打开官网查看")
-    if issue == "js_required" and not matched:
+    if issue == "blocked" and not role_all:
+        return [], [], SiteResult(company, url, strategy, "blocked", len(candidates), 0, 0, f"疑似反爬/访问受限 (HTTP {status_code})，请手动打开官网查看")
+    if issue == "js_required" and not role_all:
         msg = "页面主要靠 JS 动态渲染，静态 HTTP 无法看到岗位列表；可尝试加 --use-playwright"
         if api_err:
-            msg = f"接口回退({api_err})；{msg}"
-        return [], SiteResult(company, url, "js_required", len(candidates), 0, msg)
-    if status_code >= 400 and not matched:
-        return [], SiteResult(company, url, "error", len(candidates), 0, f"HTTP {status_code}")
+            msg = f"{api_err}；{msg}"
+        return [], [], SiteResult(company, url, strategy, "js_required", len(candidates), 0, 0, msg)
+    if status_code >= 400 and not role_all:
+        return [], [], SiteResult(company, url, strategy, "error", 0, 0, 0, f"HTTP {status_code}")
 
-    status = "ok" if matched else "empty"
+    st = "ok" if (strict or role_all) else "empty"
     msg = f"扫描 {len(candidates)} 条链接/结构化岗位"
     if api_err:
-        msg += f"（接口回退：{api_err}）"
-    return matched, SiteResult(company, url, status, len(candidates), len(matched), msg)
+        msg += f"（{api_err}）"
+    return strict, role_all, SiteResult(company, url, strategy, st, len(candidates), len(role_all), len(strict), msg)
 
 
 def save_seen_csv(csv_path: Path, seen_map: dict[str, dict[str, Any]]) -> None:
     csv_path.parent.mkdir(parents=True, exist_ok=True)
-    headers = ["first_seen", "company", "title", "location", "url", "matched_role", "matched_campus", "source_url"]
+    headers = ["first_seen", "posted_on", "company", "title", "location", "url", "matched_role", "matched_campus", "source_url"]
     with csv_path.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=headers)
         writer.writeheader()
@@ -459,12 +737,14 @@ def build_email_html(new_jobs: list[JobItem], results: list[SiteResult], max_ite
     shown = new_jobs[:max_items]
     rows_html = []
     for j in shown:
+        tag = f"<br><span style='font-size:11px;color:#4f7c71;'>校招词：{html.escape(j.matched_campus)}</span>" if j.matched_campus else ""
+        date_txt = f"<br><span style='font-size:11px;color:#8b969c;'>{html.escape(j.posted_on)}</span>" if j.posted_on else ""
         rows_html.append(
             f"""
             <tr>
               <td style="padding:10px 12px;border-bottom:1px solid #ece7e2;font-weight:600;color:#2a3338;">{html.escape(j.company)}</td>
-              <td style="padding:10px 12px;border-bottom:1px solid #ece7e2;color:#2a3338;">{html.escape(j.title)}</td>
-              <td style="padding:10px 12px;border-bottom:1px solid #ece7e2;color:#636f76;">{html.escape(j.location)}</td>
+              <td style="padding:10px 12px;border-bottom:1px solid #ece7e2;color:#2a3338;">{html.escape(j.title)}{tag}</td>
+              <td style="padding:10px 12px;border-bottom:1px solid #ece7e2;color:#636f76;">{html.escape(j.location)}{date_txt}</td>
               <td style="padding:10px 12px;border-bottom:1px solid #ece7e2;">
                 <a href="{html.escape(j.url)}" style="display:inline-block;padding:5px 11px;background:#4f7c71;color:#fff;text-decoration:none;border-radius:999px;font-size:12px;">直达投递 ↗</a>
               </td>
@@ -516,7 +796,7 @@ def build_plain_text(new_jobs: list[JobItem], max_items: int) -> str:
     lines = [f"2027 上海外企春招自动监控（{now_sh_str()}）", f"共发现 {len(new_jobs)} 个新岗位：", ""]
     for idx, j in enumerate(new_jobs[:max_items], 1):
         lines.append(f"{idx}. [{j.company}] {j.title}")
-        lines.append(f"   地点: {j.location}")
+        lines.append(f"   地点: {j.location}  {j.posted_on}")
         lines.append(f"   链接: {j.url}")
     if len(new_jobs) > max_items:
         lines.append(f"... 还有 {len(new_jobs) - max_items} 条，请查看 monitor/state/seen_jobs.csv")
@@ -555,13 +835,13 @@ def send_smtp_email(subject: str, html_body: str, text_body: str, notify_cfg: di
     return True
 
 
-def send_pushplus(title: str, content_md: str) -> bool:
+def send_pushplus(title: str, content_html: str) -> bool:
     token = os.getenv("PUSHPLUS_TOKEN", "").strip()
     if not token:
         return False
     resp = requests.post(
         "https://www.pushplus.plus/send",
-        json={"token": token, "title": title, "content": content_md, "template": "html"},
+        json={"token": token, "title": title, "content": content_html, "template": "html"},
         timeout=15,
     )
     data = resp.json()
@@ -622,7 +902,7 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true", help="仅试跑输出，不写入状态文件、不发提醒")
     parser.add_argument("--all", action="store_true", help="扫描 sites.json 内全部网址（默认仅扫 enabled=true 重点公司）")
     parser.add_argument("--use-playwright", action="store_true", help="对 JS 动态渲染站点启用无头浏览器兜底")
-    parser.add_argument("--loose-campus", action="store_true", help="放宽校招关键词，只要 上海 + 岗位词 匹配即记录")
+    parser.add_argument("--loose-campus", action="store_true", help="放宽校招关键词，只要 上海 + 岗位词 匹配即提醒")
     parser.add_argument("--test-notify", action="store_true", help="发送一条测试通知验证 163 邮箱/微信通道")
     args = parser.parse_args()
 
@@ -640,6 +920,7 @@ def main() -> None:
                 source_url="https://example.com/careers",
                 matched_role="Marketing, Brand, Specialist",
                 matched_campus="2027, Graduate",
+                posted_on="Today",
                 first_seen=now_sh_str(),
             )
         ]
@@ -670,27 +951,30 @@ def main() -> None:
 
     print(f"=== 开始监控（{now_sh_str()}）共 {len(target_sites)} 个网址 | 校招词必填: {require_campus} | Playwright: {args.use_playwright} ===")
 
-    found_jobs: list[JobItem] = []
+    found_strict: list[JobItem] = []
+    found_sh_role: list[JobItem] = []
     results: list[SiteResult] = []
     for idx, site in enumerate(target_sites, 1):
-        print(f"[{idx}/{len(target_sites)}] 检查 {site['company']} -> {site['url']}")
-        jobs, res = scan_site(session, site, config, args.use_playwright, require_campus)
-        print(f"    状态: {res.status} | 候选: {res.candidates_found} | 匹配: {res.matched_count} | {res.message}")
+        print(f"[{idx}/{len(target_sites)}] 检查 {site['company']} ({site.get('strategy','auto')}) -> {site['url']}")
+        strict, role_all, res = scan_site(session, site, config, args.use_playwright, require_campus)
+        print(f"    状态: {res.status} | 候选: {res.candidates_found} | 上海对口岗位: {res.shanghai_role_count} | 严格校招匹配: {res.matched_count} | {res.message}")
         results.append(res)
-        found_jobs.extend(jobs)
+        found_strict.extend(strict)
+        found_sh_role.extend(role_all)
         if idx < len(target_sites):
             time.sleep(delay)
 
-    new_jobs = [j for j in found_jobs if j.job_id not in seen_map]
-    print(f"\n=== 汇总：本轮匹配 {len(found_jobs)} 条，其中新上线 {len(new_jobs)} 条 ===")
+    new_jobs = [j for j in found_strict if j.job_id not in seen_map]
+    print(f"\n=== 汇总：上海对口岗位 {len(found_sh_role)} 条 | 严格校招匹配 {len(found_strict)} 条 | 新上线 {len(new_jobs)} 条 ===")
 
     status_counts: dict[str, int] = {}
     for r in results:
         status_counts[r.status] = status_counts.get(r.status, 0) + 1
     print(f"站点状态统计: {status_counts}")
 
-    for j in new_jobs:
-        print(f"  [NEW] [{j.company}] {j.title} | {j.location} | {j.url}")
+    for j in found_sh_role[:30]:
+        tag = f" [校招:{j.matched_campus}]" if j.matched_campus else ""
+        print(f"  [SH-ROLE] [{j.company}] {j.title} | {j.location} | {j.posted_on}{tag} | {j.url}")
 
     if not args.dry_run:
         for j in new_jobs:
@@ -700,9 +984,12 @@ def main() -> None:
         save_json(last_run_path, {
             "ran_at": now_sh_str(),
             "sites_checked": len(target_sites),
+            "require_campus_keyword": require_campus,
             "status_counts": status_counts,
-            "matched_this_run": len(found_jobs),
+            "shanghai_role_total": len(found_sh_role),
+            "matched_this_run": len(found_strict),
             "new_this_run": len(new_jobs),
+            "shanghai_role_jobs": [asdict(j) for j in found_sh_role],
             "sites": [asdict(r) for r in results],
         })
         print(f"已更新去重文件: {seen_json_path} & {seen_csv_path}")
