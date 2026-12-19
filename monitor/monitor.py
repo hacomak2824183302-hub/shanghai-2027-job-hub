@@ -345,9 +345,13 @@ def fetch_moka_campus(
     r = session.post(api_url, json=payload, headers=headers, timeout=timeout)
     r.raise_for_status()
     data = r.json()
-    jobs = (data.get("data") or {}).get("jobs") or data.get("jobs") or []
+    jobs = (data.get("data") or {}).get("jobs") if isinstance(data.get("data"), dict) else data.get("jobs")
+    if not isinstance(jobs, list):
+        jobs = []
     out: list[dict[str, str]] = []
     for j in jobs:
+        if not isinstance(j, dict):
+            continue
         title = clean_text(str(j.get("title") or ""))
         if not title:
             continue
