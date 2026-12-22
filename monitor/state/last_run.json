@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-21 10:06:10",
+  "ran_at": "2026-12-22 09:51:17",
   "sites_checked": 14,
   "require_campus_keyword": true,
   "status_counts": {
@@ -116,10 +116,10 @@
       "url": "https://www.groupeclarins.com/en/job-offers/",
       "strategy": "auto",
       "status": "empty",
-      "candidates_found": 114,
+      "candidates_found": 53,
       "shanghai_role_count": 0,
       "matched_count": 0,
-      "message": "扫描 114 条链接/结构化岗位"
+      "message": "扫描 53 条链接/结构化岗位"
     },
     {
       "company": "普伊格 Puig（祖玛珑/Byredo/Penhaligon's/夏洛特蒂尔伯里）",
