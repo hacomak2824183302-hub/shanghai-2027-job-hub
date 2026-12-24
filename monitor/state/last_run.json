@@ -1,10 +1,10 @@
 {
-  "ran_at": "2026-12-23 09:50:29",
+  "ran_at": "2026-12-24 09:50:47",
   "sites_checked": 14,
   "require_campus_keyword": true,
   "status_counts": {
-    "error": 6,
-    "empty": 8
+    "error": 7,
+    "empty": 7
   },
   "shanghai_role_total": 0,
   "matched_this_run": 0,
@@ -95,11 +95,11 @@
       "company": "礼蓝动保 Elanco（拜耳动保整合/爱沃克）",
       "url": "https://elanco.wd5.myworkdayjobs.com/External_Career",
       "strategy": "workday_cxs",
-      "status": "empty",
-      "candidates_found": 4,
+      "status": "error",
+      "candidates_found": 0,
       "shanghai_role_count": 0,
       "matched_count": 0,
-      "message": "Workday CXS (External_Career) 共 4 条上海搜索结果，读取 4 条（深查JD 0 条）"
+      "message": "Workday CXS 不可用 (Elanco: HTTP 429)"
     },
     {
       "company": "拜尔斯道夫 Beiersdorf（妮维雅/优色林/莱珀妮）",
@@ -129,7 +129,7 @@
       "candidates_found": 0,
       "shanghai_role_count": 0,
       "matched_count": 0,
-      "message": "Workday CXS 不可用 (en-US: HTTP 422)"
+      "message": "Workday CXS 不可用 (en-US: HTTP 429)"
     },
     {
       "company": "奇华顿 Givaudan / 芬美意 dsm-firmenich（香精巨头）",
