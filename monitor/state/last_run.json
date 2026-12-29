@@ -1,99 +1,27 @@
 {
-  "ran_at": "2026-12-28 09:55:11",
+  "ran_at": "2026-12-29 11:01:25",
   "sites_checked": 14,
   "require_campus_keyword": true,
   "status_counts": {
-    "error": 6,
-    "empty": 7,
-    "ok": 1
+    "ok": 1,
+    "empty": 6,
+    "error": 7
   },
-  "shanghai_role_total": 7,
+  "shanghai_role_total": 1,
   "matched_this_run": 0,
   "new_this_run": 0,
   "shanghai_role_jobs": [
     {
-      "job_id": "2b16f414dcc77f67",
-      "company": "玛氏宠物营养 Mars Petcare（皇家/伟嘉/美士）",
-      "title": "皇家宠物-供应链订单专员-奉贤",
-      "location": "CHN-上海-上海-奉贤",
-      "url": "https://mars.wd3.myworkdayjobs.com/External/job/CHN---/--_R174320-1",
-      "source_url": "https://mars.wd3.myworkdayjobs.com/bettertogether",
-      "matched_role": "专员",
-      "matched_campus": "",
-      "posted_on": "发布于 12 天前",
-      "first_seen": "2026-12-28 09:54:56"
-    },
-    {
-      "job_id": "cdaa5310b903389b",
-      "company": "玛氏宠物营养 Mars Petcare（皇家/伟嘉/美士）",
-      "title": "皇家宠物-Brand Communication Manager-Douyin/Tiktok",
-      "location": "CHN-上海-上海",
-      "url": "https://mars.wd3.myworkdayjobs.com/External/job/CHN--/-Brand-Communication-Manager-Douyin-Tiktok_R174881-1",
-      "source_url": "https://mars.wd3.myworkdayjobs.com/bettertogether",
-      "matched_role": "Brand",
-      "matched_campus": "",
-      "posted_on": "发布于 19 天前",
-      "first_seen": "2026-12-28 09:54:56"
-    },
-    {
-      "job_id": "07bf3ab21538fbba",
-      "company": "玛氏宠物营养 Mars Petcare（皇家/伟嘉/美士）",
-      "title": "冠军宠物-Brand Marketing Manager-Orijen",
-      "location": "CHN-上海-上海",
-      "url": "https://mars.wd3.myworkdayjobs.com/External/job/CHN--/Brand-Marketing-Manager-Orijen_R166004-2",
-      "source_url": "https://mars.wd3.myworkdayjobs.com/bettertogether",
-      "matched_role": "Marketing, Brand",
-      "matched_campus": "",
-      "posted_on": "发布于 30 天前",
-      "first_seen": "2026-12-28 09:54:56"
-    },
-    {
-      "job_id": "cc8e9b4ab2020159",
-      "company": "玛氏宠物营养 Mars Petcare（皇家/伟嘉/美士）",
-      "title": "冠军宠物-Trade Marketing Sr.Manager",
-      "location": "CHN-上海-上海",
-      "url": "https://mars.wd3.myworkdayjobs.com/External/job/CHN--/-Online-Trade-Marketing-Manager_R169382-2",
-      "source_url": "https://mars.wd3.myworkdayjobs.com/bettertogether",
+      "job_id": "b5b2028cb17bb176",
+      "company": "耐克 Nike",
+      "title": "Lead, Procurement, Marketing & Places, GC",
+      "location": "Shanghai, China Mainland",
+      "url": "https://nike.wd1.myworkdayjobs.com/nke/job/Shanghai-China-Mainland/Lead--Procurement--Marketing---Places--GC_R-96401-1",
+      "source_url": "https://nike.wd1.myworkdayjobs.com/nke",
       "matched_role": "Marketing",
       "matched_campus": "",
       "posted_on": "发布于 30 天前",
-      "first_seen": "2026-12-28 09:54:56"
-    },
-    {
-      "job_id": "8b3d945894c232f6",
-      "company": "玛氏宠物营养 Mars Petcare（皇家/伟嘉/美士）",
-      "title": "皇家宠物-EKA(E-Marketing) Assistant Manager-Shanghai",
-      "location": "CHN-上海-上海-奉贤",
-      "url": "https://mars.wd3.myworkdayjobs.com/External/job/CHN---/-EKA-E-Marketing--Assistant-Manager-Shanghai_R169775-1",
-      "source_url": "https://mars.wd3.myworkdayjobs.com/bettertogether",
-      "matched_role": "Marketing",
-      "matched_campus": "",
-      "posted_on": "发布于 30 天前",
-      "first_seen": "2026-12-28 09:54:56"
-    },
-    {
-      "job_id": "86f1e7a50495aa92",
-      "company": "玛氏宠物营养 Mars Petcare（皇家/伟嘉/美士）",
-      "title": "Senior Brand Manager-Acana",
-      "location": "CHN-上海-上海",
-      "url": "https://mars.wd3.myworkdayjobs.com/External/job/CHN--/Senior-Brand-Manager-Acana_R166010-2",
-      "source_url": "https://mars.wd3.myworkdayjobs.com/bettertogether",
-      "matched_role": "Brand",
-      "matched_campus": "",
-      "posted_on": "发布于 30 天前",
-      "first_seen": "2026-12-28 09:54:56"
-    },
-    {
-      "job_id": "52e76051e6926ee8",
-      "company": "玛氏宠物营养 Mars Petcare（皇家/伟嘉/美士）",
-      "title": "Category Marketing Lead",
-      "location": "CHN-上海-上海",
-      "url": "https://mars.wd3.myworkdayjobs.com/External/job/CHN--/Category-Marketing-Lead_R158067-2",
-      "source_url": "https://mars.wd3.myworkdayjobs.com/bettertogether",
-      "matched_role": "Marketing",
-      "matched_campus": "",
-      "posted_on": "发布于 30 天前",
-      "first_seen": "2026-12-28 09:54:56"
+      "first_seen": "2026-12-29 11:00:39"
     }
   ],
   "sites": [
@@ -101,11 +29,11 @@
       "company": "耐克 Nike",
       "url": "https://nike.wd1.myworkdayjobs.com/nke",
       "strategy": "workday_cxs",
-      "status": "error",
-      "candidates_found": 0,
-      "shanghai_role_count": 0,
+      "status": "ok",
+      "candidates_found": 20,
+      "shanghai_role_count": 1,
       "matched_count": 0,
-      "message": "Workday CXS 不可用 (External: HTTP 429)"
+      "message": "Workday CXS (nke) 共 53 条上海搜索结果，读取 20 条（深查JD 0 条）"
     },
     {
       "company": "阿迪达斯 adidas",
@@ -135,7 +63,7 @@
       "candidates_found": 0,
       "shanghai_role_count": 0,
       "matched_count": 0,
-      "message": "Workday CXS 不可用 (LEGO: HTTP 429)"
+      "message": "Workday CXS 不可用 (LEGO: HTTP 404)"
     },
     {
       "company": "Microsoft 微软 (上海市场/设计传播)",
@@ -161,11 +89,11 @@
       "company": "玛氏宠物营养 Mars Petcare（皇家/伟嘉/美士）",
       "url": "https://mars.wd3.myworkdayjobs.com/bettertogether",
       "strategy": "workday_cxs",
-      "status": "ok",
-      "candidates_found": 37,
-      "shanghai_role_count": 7,
+      "status": "error",
+      "candidates_found": 0,
+      "shanghai_role_count": 0,
       "matched_count": 0,
-      "message": "Workday CXS (External) 共 37 条上海搜索结果，读取 37 条（深查JD 1 条）"
+      "message": "Workday CXS 不可用 (External: HTTP 429)"
     },
     {
       "company": "雀巢普瑞纳 Nestlé Purina（冠能/珍致/喜跃）",
@@ -185,27 +113,27 @@
       "candidates_found": 0,
       "shanghai_role_count": 0,
       "matched_count": 0,
-      "message": "Workday CXS 不可用 (Elanco: HTTP 404)"
+      "message": "Workday CXS 不可用 (Elanco: HTTP 429)"
     },
     {
       "company": "拜尔斯道夫 Beiersdorf（妮维雅/优色林/莱珀妮）",
       "url": "https://www.beiersdorf.com/career",
       "strategy": "auto",
-      "status": "empty",
-      "candidates_found": 140,
+      "status": "error",
+      "candidates_found": 0,
       "shanghai_role_count": 0,
       "matched_count": 0,
-      "message": "扫描 140 条链接/结构化岗位"
+      "message": "请求失败: HTTPSConnectionPool(host='www.beiersdorf.com', port=443): Read timed out. (read timeout=20)"
     },
     {
       "company": "娇韵诗 Clarins（法系高端护肤）",
       "url": "https://www.groupeclarins.com/en/job-offers/",
       "strategy": "auto",
       "status": "empty",
-      "candidates_found": 53,
+      "candidates_found": 113,
       "shanghai_role_count": 0,
       "matched_count": 0,
-      "message": "扫描 53 条链接/结构化岗位"
+      "message": "扫描 113 条链接/结构化岗位"
     },
     {
       "company": "普伊格 Puig（祖玛珑/Byredo/Penhaligon's/夏洛特蒂尔伯里）",
