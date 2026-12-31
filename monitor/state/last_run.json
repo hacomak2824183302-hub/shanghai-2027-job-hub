@@ -1,87 +1,25 @@
 {
-  "ran_at": "2026-12-30 09:50:11",
+  "ran_at": "2026-12-31 09:48:09",
   "sites_checked": 14,
   "require_campus_keyword": true,
   "status_counts": {
-    "ok": 1,
-    "empty": 10,
-    "error": 3
+    "error": 7,
+    "empty": 7
   },
-  "shanghai_role_total": 5,
+  "shanghai_role_total": 0,
   "matched_this_run": 0,
   "new_this_run": 0,
-  "shanghai_role_jobs": [
-    {
-      "job_id": "b5b2028cb17bb176",
-      "company": "耐克 Nike",
-      "title": "Lead, Procurement, Marketing & Places, GC",
-      "location": "Shanghai, China Mainland",
-      "url": "https://nike.wd1.myworkdayjobs.com/nke/job/Shanghai-China-Mainland/Lead--Procurement--Marketing---Places--GC_R-96401-1",
-      "source_url": "https://nike.wd1.myworkdayjobs.com/nke",
-      "matched_role": "Marketing",
-      "matched_campus": "",
-      "posted_on": "发布于 30 天前",
-      "first_seen": "2026-12-30 09:49:41"
-    },
-    {
-      "job_id": "b1372e59acb25079",
-      "company": "耐克 Nike",
-      "title": "Senior Professional, Brand Creative Narrative",
-      "location": "Shanghai, China Mainland",
-      "url": "https://nike.wd1.myworkdayjobs.com/nke/job/Shanghai-China-Mainland/Senior-Professional--Brand-Creative-Narrative_R-90894",
-      "source_url": "https://nike.wd1.myworkdayjobs.com/nke",
-      "matched_role": "Brand",
-      "matched_campus": "",
-      "posted_on": "发布于 30 天前",
-      "first_seen": "2026-12-30 09:49:41"
-    },
-    {
-      "job_id": "d286239cfcbeb609",
-      "company": "耐克 Nike",
-      "title": "Lead Professional, Brand Creative Design, Retail GC",
-      "location": "Shanghai, China Mainland",
-      "url": "https://nike.wd1.myworkdayjobs.com/nke/job/Shanghai-China-Mainland/Manager--Brand-Creative-Architecture-Design-GC_R-87003-1",
-      "source_url": "https://nike.wd1.myworkdayjobs.com/nke",
-      "matched_role": "Brand",
-      "matched_campus": "",
-      "posted_on": "发布于 30 天前",
-      "first_seen": "2026-12-30 09:49:41"
-    },
-    {
-      "job_id": "90c37a313cbd4134",
-      "company": "耐克 Nike",
-      "title": "Director, Brand Creative Architecture Design, GC",
-      "location": "Shanghai, China Mainland",
-      "url": "https://nike.wd1.myworkdayjobs.com/nke/job/Shanghai-China-Mainland/Director--Brand-Creative-Architecture-Design--GC_R-79832",
-      "source_url": "https://nike.wd1.myworkdayjobs.com/nke",
-      "matched_role": "Brand",
-      "matched_campus": "",
-      "posted_on": "发布于 30 天前",
-      "first_seen": "2026-12-30 09:49:41"
-    },
-    {
-      "job_id": "4c5be59559e8ef9d",
-      "company": "耐克 Nike",
-      "title": "Director, Digital Brand Marketing, Basketball GC",
-      "location": "Shanghai, China Mainland",
-      "url": "https://nike.wd1.myworkdayjobs.com/nke/job/Shanghai-China-Mainland/Director--Digital-Brand-Marketing--Basketball-GC_R-80987",
-      "source_url": "https://nike.wd1.myworkdayjobs.com/nke",
-      "matched_role": "Marketing, Brand",
-      "matched_campus": "",
-      "posted_on": "发布于 30 天前",
-      "first_seen": "2026-12-30 09:49:41"
-    }
-  ],
+  "shanghai_role_jobs": [],
   "sites": [
     {
       "company": "耐克 Nike",
       "url": "https://nike.wd1.myworkdayjobs.com/nke",
       "strategy": "workday_cxs",
-      "status": "ok",
-      "candidates_found": 53,
-      "shanghai_role_count": 5,
+      "status": "error",
+      "candidates_found": 0,
+      "shanghai_role_count": 0,
       "matched_count": 0,
-      "message": "Workday CXS (nke) 共 53 条上海搜索结果，读取 53 条（深查JD 4 条）"
+      "message": "Workday CXS 不可用 (External: HTTP 429)"
     },
     {
       "company": "阿迪达斯 adidas",
@@ -107,11 +45,11 @@
       "company": "乐高集团 LEGO",
       "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External",
       "strategy": "workday_cxs",
-      "status": "empty",
-      "candidates_found": 22,
+      "status": "error",
+      "candidates_found": 0,
       "shanghai_role_count": 0,
       "matched_count": 0,
-      "message": "Workday CXS (LEGO_External) 共 22 条上海搜索结果，读取 22 条（深查JD 0 条）"
+      "message": "Workday CXS 不可用 (LEGO: HTTP 429)"
     },
     {
       "company": "Microsoft 微软 (上海市场/设计传播)",
@@ -127,11 +65,11 @@
       "company": "硕腾 Zoetis（宠物健康/动保全球龙头）",
       "url": "https://zoetis.wd5.myworkdayjobs.com/zoetis",
       "strategy": "workday_cxs",
-      "status": "empty",
+      "status": "error",
       "candidates_found": 0,
       "shanghai_role_count": 0,
       "matched_count": 0,
-      "message": "Workday CXS (zoetis) 共 0 条上海搜索结果，读取 0 条（深查JD 0 条）"
+      "message": "Workday CXS 不可用 (Zoetis: HTTP 429)"
     },
     {
       "company": "玛氏宠物营养 Mars Petcare（皇家/伟嘉/美士）",
@@ -157,11 +95,11 @@
       "company": "礼蓝动保 Elanco（拜耳动保整合/爱沃克）",
       "url": "https://elanco.wd5.myworkdayjobs.com/External_Career",
       "strategy": "workday_cxs",
-      "status": "empty",
-      "candidates_found": 4,
+      "status": "error",
+      "candidates_found": 0,
       "shanghai_role_count": 0,
       "matched_count": 0,
-      "message": "Workday CXS (External_Career) 共 4 条上海搜索结果，读取 4 条（深查JD 0 条）"
+      "message": "Workday CXS 不可用 (Elanco: HTTP 429)"
     },
     {
       "company": "拜尔斯道夫 Beiersdorf（妮维雅/优色林/莱珀妮）",
@@ -178,10 +116,10 @@
       "url": "https://www.groupeclarins.com/en/job-offers/",
       "strategy": "auto",
       "status": "empty",
-      "candidates_found": 113,
+      "candidates_found": 53,
       "shanghai_role_count": 0,
       "matched_count": 0,
-      "message": "扫描 113 条链接/结构化岗位"
+      "message": "扫描 53 条链接/结构化岗位"
     },
     {
       "company": "普伊格 Puig（祖玛珑/Byredo/Penhaligon's/夏洛特蒂尔伯里）",
