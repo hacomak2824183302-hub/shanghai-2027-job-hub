@@ -1,10 +1,10 @@
 {
-  "ran_at": "2027-01-01 09:54:45",
+  "ran_at": "2027-01-02 09:45:26",
   "sites_checked": 14,
   "require_campus_keyword": true,
   "status_counts": {
-    "error": 7,
-    "empty": 7
+    "error": 6,
+    "empty": 8
   },
   "shanghai_role_total": 0,
   "matched_this_run": 0,
@@ -45,11 +45,11 @@
       "company": "乐高集团 LEGO",
       "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External",
       "strategy": "workday_cxs",
-      "status": "error",
-      "candidates_found": 0,
+      "status": "empty",
+      "candidates_found": 22,
       "shanghai_role_count": 0,
       "matched_count": 0,
-      "message": "Workday CXS 不可用 (LEGO: HTTP 429)"
+      "message": "Workday CXS (LEGO_External) 共 22 条上海搜索结果，读取 22 条（深查JD 0 条）"
     },
     {
       "company": "Microsoft 微软 (上海市场/设计传播)",
